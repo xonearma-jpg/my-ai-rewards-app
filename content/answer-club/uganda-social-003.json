@@ -1,0 +1,263 @@
+{
+  "id": "UG-SOCIAL-003",
+  "title": "Uganda Culture, Everyday Services & Digital Life — Set 03",
+  "country": "Uganda",
+  "country_code": "UG",
+  "format": "single_select_multiple_choice",
+  "audience": "Ugandan adults",
+  "status": "draft",
+  "approval": "DRAFT ONLY — requires Jackson's review and approval before publication or connection to any reward.",
+  "instructions": "Choose one option (A, B, C or D) for each question. Opinion and experience questions have no right or wrong answer. Correct answers and explanations are provided only for factual knowledge checks. Do not enter names, phone numbers, exact addresses, PINs, account details or other identifying information.",
+  "questions": [
+    {
+      "id": "UGSOC0301",
+      "topic": "Culture and heritage",
+      "type": "opinion",
+      "question": "Which cultural element would you most like to see featured at community events?",
+      "options": {
+        "A": "Traditional music and dance",
+        "B": "Local languages, poetry or storytelling",
+        "C": "Crafts and visual arts",
+        "D": "Local foods and cooking demonstrations"
+      }
+    },
+    {
+      "id": "UGSOC0302",
+      "topic": "Culture and heritage",
+      "type": "opinion",
+      "question": "What is the most practical way for young people to learn about local traditions?",
+      "options": {
+        "A": "Community workshops with knowledgeable elders",
+        "B": "School or youth-group activities",
+        "C": "Radio, television or digital programmes",
+        "D": "Festivals and cultural events"
+      }
+    },
+    {
+      "id": "UGSOC0303",
+      "topic": "Family life",
+      "type": "opinion",
+      "question": "Which activity would you most enjoy at a relaxed family get-together?",
+      "options": {
+        "A": "Sharing a meal",
+        "B": "Playing games or sports",
+        "C": "Storytelling, music or conversation",
+        "D": "Going on a shared outing"
+      }
+    },
+    {
+      "id": "UGSOC0304",
+      "topic": "Social habits",
+      "type": "experience",
+      "question": "What most influences your decision to attend a social gathering?",
+      "options": {
+        "A": "The day and time",
+        "B": "The location and transport options",
+        "C": "The expected cost",
+        "D": "The activity or programme"
+      }
+    },
+    {
+      "id": "UGSOC0305",
+      "topic": "Community participation",
+      "type": "opinion",
+      "question": "Which community initiative would you be most interested in supporting?",
+      "options": {
+        "A": "Neighbourhood clean-up",
+        "B": "Skills or learning activities",
+        "C": "Sports and recreation",
+        "D": "Cultural or arts events"
+      }
+    },
+    {
+      "id": "UGSOC0306",
+      "topic": "Local services and information",
+      "type": "opinion",
+      "question": "Which source would you usually check first for an update about a local public service?",
+      "options": {
+        "A": "An official website or notice",
+        "B": "A local government or community representative",
+        "C": "A radio announcement",
+        "D": "A verified social-media page"
+      }
+    },
+    {
+      "id": "UGSOC0307",
+      "topic": "Transport",
+      "type": "experience",
+      "question": "What most often makes you change your planned transport option for a journey?",
+      "options": {
+        "A": "A change in fare or travel cost",
+        "B": "Weather or road conditions",
+        "C": "Waiting time or vehicle availability",
+        "D": "Safety or comfort concerns"
+      }
+    },
+    {
+      "id": "UGSOC0308",
+      "topic": "Transport",
+      "type": "opinion",
+      "question": "Which improvement would make everyday public transport more convenient?",
+      "options": {
+        "A": "More reliable departure times",
+        "B": "Clearer and more consistent fare information",
+        "C": "Safer vehicles and passenger stages",
+        "D": "Better route coverage"
+      }
+    },
+    {
+      "id": "UGSOC0309",
+      "topic": "Transport and digital tools",
+      "type": "experience",
+      "question": "When travelling somewhere unfamiliar, how do you usually find route information?",
+      "options": {
+        "A": "Ask someone who knows the route",
+        "B": "Use a map or navigation app",
+        "C": "Ask a driver or conductor",
+        "D": "Use landmarks or directions I already know"
+      }
+    },
+    {
+      "id": "UGSOC0310",
+      "topic": "Mobile money habits",
+      "type": "experience",
+      "question": "Which step do you find most useful for keeping track of a mobile-money transaction?",
+      "options": {
+        "A": "Reading the confirmation notification",
+        "B": "Checking the transaction history",
+        "C": "Keeping the transaction reference or receipt",
+        "D": "I do not usually take an extra step"
+      }
+    },
+    {
+      "id": "UGSOC0311",
+      "topic": "Mobile money safety",
+      "type": "knowledge_check",
+      "question": "A caller claims they can reverse a mobile-money transaction but asks you to disclose your PIN. What is the safest response?",
+      "options": {
+        "A": "Give the PIN so the caller can help",
+        "B": "Share only part of the PIN",
+        "C": "Refuse to share it and contact the provider through a channel you independently know is official",
+        "D": "Send the PIN in a private message"
+      },
+      "correct_answer": "C",
+      "explanation": "A mobile-money PIN must remain secret, including from people claiming to be customer-care staff. Verify assistance requests through an official provider channel."
+    },
+    {
+      "id": "UGSOC0312",
+      "topic": "Mobile money safety",
+      "type": "knowledge_check",
+      "question": "An unfamiliar caller tells you to enter a USSD code or approve a phone prompt to protect your mobile-money account. What should you do?",
+      "options": {
+        "A": "Enter the code while the caller waits",
+        "B": "Approve the prompt if the caller sounds professional",
+        "C": "Do not enter or approve an unfamiliar request; verify directly with your provider using a known official contact",
+        "D": "Forward the prompt to a group for advice"
+      },
+      "correct_answer": "C",
+      "explanation": "The Uganda Communications Commission warns consumers not to enter codes suggested by callers or approve transactions they do not understand. Verify unexpected requests directly with your provider."
+    },
+    {
+      "id": "UGSOC0313",
+      "topic": "Shopping",
+      "type": "experience",
+      "question": "When comparing similar household products, what most influences your final choice?",
+      "options": {
+        "A": "The total price",
+        "B": "Expected quality and durability",
+        "C": "Confidence in the seller",
+        "D": "Availability or delivery convenience"
+      }
+    },
+    {
+      "id": "UGSOC0314",
+      "topic": "Online shopping",
+      "type": "opinion",
+      "question": "Which information would give you the most confidence when buying from an online seller?",
+      "options": {
+        "A": "Clear seller identity and contact information",
+        "B": "Recent independent customer reviews",
+        "C": "A clear returns or refund policy",
+        "D": "A secure and understandable payment process"
+      }
+    },
+    {
+      "id": "UGSOC0315",
+      "topic": "Local services",
+      "type": "opinion",
+      "question": "What is the most useful way for a local service provider to announce a service change or interruption?",
+      "options": {
+        "A": "Radio announcement",
+        "B": "SMS or messaging update",
+        "C": "Official social-media or website update",
+        "D": "Notice through community leaders or public boards"
+      }
+    },
+    {
+      "id": "UGSOC0316",
+      "topic": "Digital behaviour and learning",
+      "type": "experience",
+      "question": "What type of digital content do you most often use when learning something new?",
+      "options": {
+        "A": "Short video tutorials",
+        "B": "Written guides or articles",
+        "C": "Live online classes or webinars",
+        "D": "Audio lessons or podcasts"
+      }
+    },
+    {
+      "id": "UGSOC0317",
+      "topic": "Digital safety",
+      "type": "knowledge_check",
+      "question": "You receive a message saying you have won a prize in a competition you did not enter. It asks you to pay a fee before receiving it. What is the safest response?",
+      "options": {
+        "A": "Pay the fee to avoid losing the prize",
+        "B": "Send the requested personal or account details",
+        "C": "Do not pay or share details; verify the claim through an official contact you find independently",
+        "D": "Forward the message so others can claim the prize"
+      },
+      "correct_answer": "C",
+      "explanation": "The Uganda Communications Commission advises people to be wary of prize claims for competitions they did not enter and not to share personal information. Verify claims independently before taking action."
+    },
+    {
+      "id": "UGSOC0318",
+      "topic": "Digital access and services",
+      "type": "experience",
+      "question": "What most often makes it difficult for you to use an online service?",
+      "options": {
+        "A": "The cost of mobile data",
+        "B": "An unreliable internet connection",
+        "C": "Limitations of the device being used",
+        "D": "Difficulty understanding or navigating the service"
+      }
+    }
+  ],
+  "admin_review_checklist": [
+    "Jackson must review and approve the complete set before publication.",
+    "Confirm wording is clear, neutral, culturally appropriate and suitable for the intended respondent group.",
+    "Confirm every question has exactly four single-select options A–D.",
+    "Do not assign correct answers to opinion or experience questions.",
+    "Recheck the three factual safety answers against current official guidance before publication.",
+    "Confirm no question requests names, phone numbers, exact addresses, PINs, transaction references, account details or other identifying information.",
+    "Check that the questions are relevant across different regions, age groups and urban/rural contexts.",
+    "Confirm client purpose, respondent eligibility, survey budget and reward amount before linking a client survey.",
+    "Only attach rewards after funding and eligibility are verified; do not promise profits or guaranteed contributor earnings."
+  ],
+  "fact_sources": [
+    {
+      "title": "MTN Uganda — Mobile Money Consumer Terms & Conditions, Security and Unauthorised Use",
+      "url": "https://www.mtn.co.ug/terms-and-conditions/mtn-mobile-money-consumer-terms-conditions/",
+      "supports": "The customer must safeguard their PIN and must not disclose it, including to customer-care staff."
+    },
+    {
+      "title": "Uganda Communications Commission — Fraud FAQs",
+      "url": "https://www.ucc.co.ug/fraud-faqs/",
+      "supports": "Do not share PINs or personal information, enter codes suggested by callers, or accept unknown transaction prompts; be cautious of prize claims where no competition was entered."
+    },
+    {
+      "title": "Uganda Communications Commission — Don't Be Conned: UCC Advises Subscribers on Mobile Money Fraud",
+      "url": "https://uccinfoblog.com/2020/04/20/dont-be-conned-ucc-advises-subscribers-on-mobile-money-fraud/",
+      "supports": "Verify SIM or service requests with the provider through established consumer channels and do not share PINs or enter unsolicited codes."
+    }
+  ]
+}
