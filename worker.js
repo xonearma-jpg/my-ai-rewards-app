@@ -1099,16 +1099,21 @@ const submissionHandler = async ({ request, env }) => {
     if (!attempt) return authTools.json({ success: false, error: "Task attempt not found. Reopen the task." }, 404);
     if (attempt.submitted_at) return authTools.json({ success: false, error: "This task attempt has already been submitted." }, 409);
     if (Date.parse(attempt.expires_at) <= Date.now()) return authTools.json({ success: false, error: "This task attempt expired. Start the task again." }, 410);
-    if (Date.now() - Date.parse(attempt.started_at) < 10000) return authTools.json({ success: false, error: "Please spend at least 10 seconds reviewing the task before submitting." }, 429);
+    const elapsedSeconds = Math.max(0, Math.floor((Date.now() - Date.parse(attempt.started_at)) / 1000));
+    if (rustSecurity.valid_attempt_duration(BigInt(elapsedSeconds), 10n, 1800n) !== 1) return authTools.json({ success: false, error: "Please spend at least 10 seconds reviewing the task and submit before it expires." }, 429);
+    const claimAt = new Date().toISOString();
+    const claim = await env.DB.prepare("UPDATE task_attempts SET submitted_at=? WHERE id=? AND user_id=? AND submitted_at IS NULL AND expires_at>? AND started_at<=?")
+      .bind(claimAt, attemptId, auth.id, claimAt, new Date(Date.now() - 10000).toISOString()).run();
+    if (claim.meta?.changes !== 1) return authTools.json({ success: false, error: "This task attempt has already been submitted or expired." }, 409);
     const forwarded = new Request(request.url, {
       method: "POST",
       headers: request.headers,
       body: JSON.stringify({ surveyId, answers: body.answers })
     });
     const result = await submitHandler({ request: forwarded, env });
-    if (result.status >= 200 && result.status < 300) {
-      await env.DB.prepare("UPDATE task_attempts SET submitted_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND user_id=? AND submitted_at IS NULL")
-        .bind(attemptId, auth.id).run();
+    if (result.status < 200 || result.status >= 300) {
+      await env.DB.prepare("UPDATE task_attempts SET submitted_at=NULL WHERE id=? AND user_id=? AND submitted_at=?")
+        .bind(attemptId, auth.id, claimAt).run();
     }
     return result;
   } catch {
