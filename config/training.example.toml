@@ -1,0 +1,8 @@
+[hyperparameters]
+learning_rate = 0.0002
+epochs = 3
+batch_size = 4
+gradient_accumulation = 1
+max_steps = 100
+model_name = "demo-model"
+dataset_uri = "datasets/demo.parquet"
