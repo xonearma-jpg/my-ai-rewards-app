@@ -989,10 +989,18 @@ const loginHandler = (() => {
       if (!user || user.account_status !== "active" || !(await verifyPassword(password, user.password_hash))) {
         return authTools.json({ success: false, error: "Email or password is incorrect." }, 401);
       }
+      const storedIterations = Number(String(user.password_hash || "").split("$")[1] || 0);
+      if (storedIterations < 310000) {
+        const upgradedHash = await hashPassword(password);
+        await env.DB.prepare("UPDATE users SET password_hash=? WHERE id=? AND password_hash=?")
+          .bind(upgradedHash, user.id, user.password_hash).run();
+      }
       const token = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
         .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
       const hash = await authTools.tokenHash(token);
-      const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+      const sessionTtlSeconds = 604800;
+      if (rustSecurity.valid_session_ttl(BigInt(sessionTtlSeconds), 604800n) !== 1) throw new Error("Invalid session lifetime.");
+      const expires = new Date(Date.now() + sessionTtlSeconds * 1000).toISOString();
       await env.DB.prepare("INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)").bind(hash, user.id, expires).run();
       return authTools.json({ success: true, message: "Signed in successfully." }, 200, {
         "Set-Cookie": "trainai_session=" + token + "; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800"
