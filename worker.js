@@ -91,6 +91,18 @@ async function onRequestPost({ request, env }) {
       return json({ success: false, error: "Password must be at least 4 characters." }, 400);
     }
 
+    // Check unique identifiers before the multi-table account-creation batch.
+    // This gives a clear response when someone is trying to register an existing account.
+    const existingAccount = await env.DB.prepare(
+      "SELECT id FROM users WHERE email = ? COLLATE NOCASE OR phone_number = ? LIMIT 1"
+    ).bind(email, normalizedPhone).first();
+    if (existingAccount) {
+      return json({
+        success: false,
+        error: "That email address or Mobile Money number is already registered. Try signing in instead."
+      }, 409);
+    }
+
     const referralInput = String(input.referral_code || "").trim().toUpperCase();
     let referredBy = null;
     if (referralInput) {
@@ -138,11 +150,26 @@ async function onRequestPost({ request, env }) {
       }
     );
   } catch (error) {
-    const message = String(error?.message || "");
+    const message = String(error?.message || error || "Unknown registration error");
+    const requestId = request.headers.get("CF-Ray") || crypto.randomUUID();
+    console.error(JSON.stringify({
+      event: "trainai_registration_failed",
+      request_id: requestId,
+      error: message.slice(0, 300)
+    }));
     if (/UNIQUE constraint failed/i.test(message)) {
-      return json({ success: false, error: "That email address or phone number is already registered." }, 409);
+      return json({
+        success: false,
+        error: "That email address or Mobile Money number is already registered. Try signing in instead."
+      }, 409);
     }
-    return json({ success: false, error: "Registration could not be completed. Please try again." }, 500);
+    if (/FOREIGN KEY constraint failed/i.test(message)) {
+      return json({ success: false, error: "Account setup could not be completed because a linked record was rejected. Please contact support with reference " + requestId + "." }, 500);
+    }
+    return json({
+      success: false,
+      error: "Registration is temporarily unavailable. Please try again. Support reference: " + requestId + "."
+    }, 500);
   }
 }
 
