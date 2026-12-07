@@ -1088,10 +1088,10 @@ const submissionHandler = async ({ request, env }) => {
   if (request.method !== "POST") return authTools.json({ success: false, error: "Method not allowed." }, 405);
   const origin = request.headers.get("Origin");
   if (origin && origin !== new URL(request.url).origin) return authTools.json({ success: false, error: "Invalid request origin." }, 403);
-  let claimAt = null;
+  let claimAt = null, attemptId = null;
   try {
     const body = await request.json();
-    const attemptId = String(body.attemptId || "");
+    attemptId = String(body.attemptId || "");
     const surveyId = String(body.surveyId || "");
     if (!/^[0-9a-f-]{36}$/i.test(attemptId)) return authTools.json({ success: false, error: "Start the task before submitting." }, 400);
     const attempt = await env.DB.prepare(
