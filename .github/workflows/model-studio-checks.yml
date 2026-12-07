@@ -1,5 +1,6 @@
 name: Model Studio checks
 # Validates the Worker route, embedded page, and React module syntax.
+# Last reviewed after refactoring the dashboard view components.
 
 on:
   push:
