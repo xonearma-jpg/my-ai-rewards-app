@@ -1,4 +1,5 @@
 name: Model Studio checks
+# Validates the Worker route, embedded page, and React module syntax.
 
 on:
   push:
