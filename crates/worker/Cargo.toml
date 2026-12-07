@@ -11,3 +11,5 @@ tokio-util.workspace = true
 tracing.workspace = true
 trainai-core = { path = "../core" }
 trainai-storage = { path = "../storage" }
+
+thiserror.workspace = true
