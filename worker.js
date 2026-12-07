@@ -531,10 +531,9 @@ async function onRequestPost({ request, env }) {
       return json({ success: false, error: "Verify and lock your Mobile Money payout account in Settings first." }, 409);
     }
     const prefix = phone.slice(4, 6);
-    const detectedNetwork = ["77", "78", "76", "39"].includes(prefix)
-      ? "MTN"
-      : ["70", "74", "75"].includes(prefix) ? "AIRTEL" : null;
-    if (!detectedNetwork || detectedNetwork !== network || network !== user.payout_network || phone !== user.payout_number) {
+    const recognizedPrefix = ["77", "78", "76", "39", "70", "74", "75", "20"].includes(prefix);
+    // Prefix is only a suggestion; retain the manually confirmed network for ported numbers.
+    if (!recognizedPrefix || network !== user.payout_network || phone !== user.payout_number) {
       return json({ success: false, error: "Withdrawal destination must match your locked payout account." }, 400);
     }
     if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(Number(user.available_balance_ugx)) || securityRules.validate_withdrawal(BigInt(amount), BigInt(Number(user.available_balance_ugx)), 25000n) !== 1) {
@@ -1003,13 +1002,13 @@ const authTools = (() => {
     let digits = String(value || "").replace(/[^0-9]/g, "");
     if (digits.startsWith("256")) digits = digits.slice(3);
     else if (digits.startsWith("0")) digits = digits.slice(1);
-    if (!/^(70|74|75|76|77|78|39)\d{7}$/.test(digits)) return null;
+    if (!/^(20|70|74|75|76|77|78|39)\d{7}$/.test(digits)) return null;
     return "+256" + digits;
   }
   function detectNetwork(phone) {
     const national = String(phone || "").replace(/^\+256/, "");
     if (/^(76|77|78|39)/.test(national)) return "MTN";
-    if (/^(70|74|75)/.test(national)) return "AIRTEL";
+    if (/^(70|74|75|20)/.test(national)) return "AIRTEL";
     return null;
   }
   function json(body, status = 200, headers = {}) {
@@ -1126,7 +1125,7 @@ const profileHandler = async ({ request, env }) => {
     const phone = authTools.normalizePhone(body.payout_number);
     if (name.length < 2 || name.length > 120) return authTools.json({ success: false, error: "Enter the Mobile Money account holder name." }, 400);
     if (!phone || !["MTN","AIRTEL"].includes(network)) return authTools.json({ success: false, error: "Enter a valid Ugandan MTN or Airtel number." }, 400);
-    if (authTools.detectNetwork(phone) !== network) return authTools.json({ success: false, error: "The selected network does not match the number prefix." }, 400);
+    if (!authTools.detectNetwork(phone)) return authTools.json({ success: false, error: "Choose a supported Ugandan mobile prefix. If your number was ported, select the network currently serving it." }, 400);
     const result = await env.DB.prepare(
       "UPDATE users SET payout_name=?,payout_number=?,payout_network=?,payout_locked=1,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND payout_locked=0"
     ).bind(name, phone, network, auth.id).run();
