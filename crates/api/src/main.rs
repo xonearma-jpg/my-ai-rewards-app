@@ -87,7 +87,7 @@ async fn websocket_loop(mut socket: WebSocket, mut rx: broadcast::Receiver<Telem
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     use tracing_subscriber::prelude::*;
-    let (log_events, _) = broadcast::channel(256);
+    let (log_events, _log_rx) = broadcast::channel(256);
     let filter = tracing_subscriber::EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| "trainai_api=info,tower_http=info".into());
     tracing_subscriber::registry()
