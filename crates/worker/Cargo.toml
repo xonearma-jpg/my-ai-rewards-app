@@ -1,0 +1,13 @@
+[package]
+name = "trainai-worker"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+trainai-core = { path = "../core" }
+trainai-storage = { path = "../storage" }
