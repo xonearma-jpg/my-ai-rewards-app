@@ -42,9 +42,8 @@ jobs:
           assert import_map, "Import map is missing"
           json.loads(import_map.group(1))
 
-          embedded = re.search(r'"studio\.html":("(?:\\.|[^"\\])*")\n};\nconst APP_SHELL', worker)
-          assert embedded, "Worker does not embed the /studio.html page"
-          assert json.loads(embedded.group(1)) == html, "Worker page differs from studio.html"
+          serialized = json.dumps(html, ensure_ascii=False)
+          assert '"studio.html":' + serialized in worker, "Worker page differs from studio.html"
 
           assert "https://esm.sh" in worker, "Worker CSP does not allow the ESM CDN"
           assert "Model Studio" in worker, "Contributor navigation link is missing"
