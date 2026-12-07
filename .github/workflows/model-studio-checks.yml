@@ -1,0 +1,53 @@
+name: Model Studio checks
+# Validates the Worker route, embedded page, and React module syntax.
+# Last reviewed after refactoring the dashboard view components.
+# Ensure the standalone page matches the Worker-served route byte for byte.
+
+on:
+  push:
+    branches: [trainai-model-studio]
+    paths:
+      - "worker.js"
+      - "studio.html"
+      - ".github/workflows/model-studio-checks.yml"
+  pull_request:
+    branches: [trainai-model-studio]
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-embedding:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Worker JavaScript syntax
+        run: node --input-type=module --check < worker.js
+      - name: Extract and check React module and Worker embedding
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+
+          html = Path("studio.html").read_text()
+          worker = Path("worker.js").read_text()
+
+          match = re.search(r'<script type="module">([\s\S]*?)</script>', html)
+          assert match, "React module script is missing"
+          Path("/tmp/model-studio.mjs").write_text(match.group(1))
+
+          import_map = re.search(r'<script type="importmap">([\s\S]*?)</script>', html)
+          assert import_map, "Import map is missing"
+          json.loads(import_map.group(1))
+
+          serialized = json.dumps(html, ensure_ascii=False)
+          assert '"studio.html":' + serialized in worker, "Worker page differs from studio.html"
+
+          assert "https://esm.sh" in worker, "Worker CSP does not allow the ESM CDN"
+          assert "Model Studio" in worker, "Contributor navigation link is missing"
+          print("Model Studio HTML, import map, Worker embedding and CSP checks passed.")
+          PY
+          node --input-type=module --check < /tmp/model-studio.mjs
