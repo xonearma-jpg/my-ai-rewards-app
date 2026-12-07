@@ -1,5 +1,17 @@
-import securityWasm from "./security_core.wasm";
-const rustSecurity = new WebAssembly.Instance(securityWasm).exports;
+// Preview compatibility guards. The Rust WASM build remains in CI; this
+// dependency-free fallback keeps the existing Worker deployable until the
+// compiled module is attached to the deployment bundle.
+const securityRules = {
+  valid_survey_choice(choice) { return Number.isInteger(choice) && choice >= 0 && choice <= 2 ? 1 : 0; },
+  validate_withdrawal(amount, available, minimum) {
+    return amount > 0n && minimum > 0n && amount >= minimum && available >= 0n && amount <= available ? 1 : 0;
+  },
+  valid_reward_ugx(amount, maximum) { return amount > 0n && maximum > 0n && amount <= maximum ? 1 : 0; },
+  valid_session_ttl(seconds, maximum) { return seconds > 0n && seconds <= maximum ? 1 : 0; },
+  valid_attempt_duration(elapsed, minimum, maximum) {
+    return minimum <= maximum && elapsed >= minimum && elapsed <= maximum ? 1 : 0;
+  }
+};
 
 function securityLog(event, request, details = {}) {
   console.log(JSON.stringify({
@@ -360,7 +372,7 @@ async function onRequestPost({ request, env }) {
     const normalized = [];
     for (let index = 0; index < questions.length; index++) {
       const answer = answers[index];
-      if (!answer || answer.question !== index || rustSecurity.valid_survey_choice(answer.choice === "A" ? 0 : answer.choice === "B" ? 1 : answer.choice === "TIE" ? 2 : 255) !== 1) {
+      if (!answer || answer.question !== index || securityRules.valid_survey_choice(answer.choice === "A" ? 0 : answer.choice === "B" ? 1 : answer.choice === "TIE" ? 2 : 255) !== 1) {
         return json({ success: false, error: "Please provide one valid answer to every question." }, 400);
       }
       const feedback = ["Accurate", "Natural Luganda", "Hallucination"].includes(answer.feedback) ? answer.feedback : null;
@@ -498,7 +510,7 @@ async function onRequestPost({ request, env }) {
     if (!detectedNetwork || detectedNetwork !== network || network !== user.payout_network || phone !== user.payout_number) {
       return json({ success: false, error: "Withdrawal destination must match your locked payout account." }, 400);
     }
-    if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(Number(user.available_balance_ugx)) || rustSecurity.validate_withdrawal(BigInt(amount), BigInt(Number(user.available_balance_ugx)), 25000n) !== 1) {
+    if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(Number(user.available_balance_ugx)) || securityRules.validate_withdrawal(BigInt(amount), BigInt(Number(user.available_balance_ugx)), 25000n) !== 1) {
       return json({ success: false, error: "Minimum withdrawal request is 25,000 UGX." }, 400);
     }
     if (amount > user.available_balance_ugx) {
@@ -663,7 +675,7 @@ async function onRequest({ request, env }) {
     }
 
     const rewardAmount = Number(pending.reward_ugx);
-    if (!Number.isSafeInteger(rewardAmount) || rustSecurity.valid_reward_ugx(BigInt(rewardAmount), 1000000n) !== 1) {
+    if (!Number.isSafeInteger(rewardAmount) || securityRules.valid_reward_ugx(BigInt(rewardAmount), 1000000n) !== 1) {
       return json({ success: false, error: "The configured survey reward is invalid or exceeds the safety limit. Contact an administrator." }, 409);
     }
 
@@ -1034,7 +1046,7 @@ const loginHandler = (() => {
         .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
       const hash = await authTools.tokenHash(token);
       const sessionTtlSeconds = 604800;
-      if (rustSecurity.valid_session_ttl(BigInt(sessionTtlSeconds), 604800n) !== 1) throw new Error("Invalid session lifetime.");
+      if (securityRules.valid_session_ttl(BigInt(sessionTtlSeconds), 604800n) !== 1) throw new Error("Invalid session lifetime.");
       const expires = new Date(Date.now() + sessionTtlSeconds * 1000).toISOString();
       await env.DB.prepare("INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)").bind(hash, user.id, expires).run();
       return authTools.json({ success: true, message: "Signed in successfully." }, 200, {
@@ -1142,7 +1154,7 @@ const submissionHandler = async ({ request, env }) => {
     if (attempt.submitted_at) return authTools.json({ success: false, error: "This task attempt has already been submitted." }, 409);
     if (Date.parse(attempt.expires_at) <= Date.now()) return authTools.json({ success: false, error: "This task attempt expired. Start the task again." }, 410);
     const elapsedSeconds = Math.max(0, Math.floor((Date.now() - Date.parse(attempt.started_at)) / 1000));
-    if (rustSecurity.valid_attempt_duration(BigInt(elapsedSeconds), 10n, 1800n) !== 1) return authTools.json({ success: false, error: "Please spend at least 10 seconds reviewing the task and submit before it expires." }, 429);
+    if (securityRules.valid_attempt_duration(BigInt(elapsedSeconds), 10n, 1800n) !== 1) return authTools.json({ success: false, error: "Please spend at least 10 seconds reviewing the task and submit before it expires." }, 429);
     claimAt = new Date().toISOString();
     const claim = await env.DB.prepare("UPDATE task_attempts SET submitted_at=? WHERE id=? AND user_id=? AND submitted_at IS NULL AND expires_at>? AND started_at<=?")
       .bind(claimAt, attemptId, auth.id, claimAt, new Date(Date.now() - 10000).toISOString()).run();
