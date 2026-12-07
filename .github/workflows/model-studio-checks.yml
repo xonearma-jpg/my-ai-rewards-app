@@ -1,6 +1,7 @@
 name: Model Studio checks
 # Validates the Worker route, embedded page, and React module syntax.
 # Last reviewed after refactoring the dashboard view components.
+# Ensure the standalone page matches the Worker-served route byte for byte.
 
 on:
   push:
