@@ -1,0 +1,12 @@
+[package]
+name = "trainai-storage"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+trainai-core = { path = "../core" }
+uuid.workspace = true
