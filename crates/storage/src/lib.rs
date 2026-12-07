@@ -10,10 +10,11 @@ impl PgJobRepository {
     pub fn new(pool: PgPool) -> Self { Self { pool } }
 
     pub async fn create(&self, job: &TrainingJob) -> Result<(), sqlx::Error> {
+        let hyperparameters = serde_json::to_value(&job.hyperparameters)
+            .map_err(|e| sqlx::Error::Encode(Box::new(e)))?;
         sqlx::query("INSERT INTO training_jobs (id,status,hyperparameters,created_at) VALUES ($1,$2,$3,$4)")
             .bind(job.id).bind(status_text(&job.status))
-            .bind(serde_json::to_value(&job.hyperparameters).unwrap_or_default())
-            .bind(job.created_at).execute(&self.pool).await?;
+            .bind(hyperparameters).bind(job.created_at).execute(&self.pool).await?;
         Ok(())
     }
 
