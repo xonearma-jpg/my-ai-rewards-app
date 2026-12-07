@@ -32,15 +32,15 @@ jobs:
           html = Path("studio.html").read_text()
           worker = Path("worker.js").read_text()
 
-          match = re.search(r'<script type="module">([\\s\\S]*?)</script>', html)
+          match = re.search(r'<script type="module">([\s\S]*?)</script>', html)
           assert match, "React module script is missing"
           Path("/tmp/model-studio.mjs").write_text(match.group(1))
 
-          import_map = re.search(r'<script type="importmap">([\\s\\S]*?)</script>', html)
+          import_map = re.search(r'<script type="importmap">([\s\S]*?)</script>', html)
           assert import_map, "Import map is missing"
           json.loads(import_map.group(1))
 
-          embedded = re.search(r'"studio\\.html":("(?:\\\\.|[^"\\\\])*")\\n};\\nconst APP_SHELL', worker)
+          embedded = re.search(r'"studio\.html":("(?:\\.|[^"\\])*")\n};\nconst APP_SHELL', worker)
           assert embedded, "Worker does not embed the /studio.html page"
           assert json.loads(embedded.group(1)) == html, "Worker page differs from studio.html"
 
