@@ -50,7 +50,6 @@ async function onRequestPost({ request, env }) {
   try {
     if (!env.DB) return json({ success: false, error: "Database is not configured." }, 500);
 
-    if (!(await allowRateLimitedRequest(env, request, "register"))) return json({ success: false, error: "Too many registration attempts. Wait a minute and try again." }, 429);
     const input = await request.json();
     const fullName = String(input.full_name || "").trim();
     const phone = String(input.phone_number || "").trim();
@@ -980,7 +979,6 @@ const loginHandler = (() => {
     const origin = request.headers.get("Origin");
     if (origin && origin !== new URL(request.url).origin) return authTools.json({ success: false, error: "Invalid request origin." }, 403);
     try {
-      if (!(await allowRateLimitedRequest(env, request, "login"))) return authTools.json({ success: false, error: "Too many sign-in attempts. Wait a minute and try again." }, 429);
       const body = await request.json();
       const email = String(body.email || "").trim().toLowerCase();
       const password = String(body.password || "");
