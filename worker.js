@@ -641,11 +641,6 @@ async function onRequest({ request, env }) {
     if (pending.review_status !== "pending") {
       return json({ success: false, error: "This submission has already been reviewed." }, 409);
     }
-    const rewardAmount = Number(pending.reward_ugx);
-    if (!Number.isSafeInteger(rewardAmount) || rustSecurity.valid_reward_ugx(BigInt(rewardAmount), 1000000n) !== 1) {
-      return json({ success: false, error: "The configured survey reward is invalid or exceeds the safety limit. Contact an administrator." }, 409);
-    }
-
     if (decision === "reject") {
       const result = await env.DB.prepare(
         "UPDATE survey_responses SET review_status = 'rejected', reviewed_at = ? WHERE id = ? AND review_status = 'pending'"
@@ -654,6 +649,11 @@ async function onRequest({ request, env }) {
         return json({ success: false, error: "Another administrator has already reviewed this submission." }, 409);
       }
       return json({ success: true, decision: "rejected", message: "Submission rejected. No reward was credited." });
+    }
+
+    const rewardAmount = Number(pending.reward_ugx);
+    if (!Number.isSafeInteger(rewardAmount) || rustSecurity.valid_reward_ugx(BigInt(rewardAmount), 1000000n) !== 1) {
+      return json({ success: false, error: "The configured survey reward is invalid or exceeds the safety limit. Contact an administrator." }, 409);
     }
 
     // One atomic D1 batch: claim this pending review, then credit only that unique review claim.
