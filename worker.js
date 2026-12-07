@@ -1,3 +1,6 @@
+import securityWasm from "./security_core.wasm";
+const rustSecurity = new WebAssembly.Instance(securityWasm).exports;
+
 const registerHandler=(()=>{const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), {
     status,
@@ -337,7 +340,7 @@ async function onRequestPost({ request, env }) {
     const normalized = [];
     for (let index = 0; index < questions.length; index++) {
       const answer = answers[index];
-      if (!answer || answer.question !== index || !["A", "B", "TIE"].includes(answer.choice)) {
+      if (!answer || answer.question !== index || rustSecurity.valid_survey_choice(answer.choice === "A" ? 0 : answer.choice === "B" ? 1 : answer.choice === "TIE" ? 2 : 255) !== 1) {
         return json({ success: false, error: "Please provide one valid answer to every question." }, 400);
       }
       const feedback = ["Accurate", "Natural Luganda", "Hallucination"].includes(answer.feedback) ? answer.feedback : null;
@@ -475,7 +478,7 @@ async function onRequestPost({ request, env }) {
     if (!detectedNetwork || detectedNetwork !== network || network !== user.payout_network || phone !== user.payout_number) {
       return json({ success: false, error: "Withdrawal destination must match your locked payout account." }, 400);
     }
-    if (!Number.isSafeInteger(amount) || amount < 25000) {
+    if (rustSecurity.validate_withdrawal(amount, Number(user.available_balance_ugx), 25000) !== 1) {
       return json({ success: false, error: "Minimum withdrawal request is 25,000 UGX." }, 400);
     }
     if (amount > user.available_balance_ugx) {
