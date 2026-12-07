@@ -1,0 +1,32 @@
+name: Rust security checks
+
+on:
+  push:
+    branches:
+      - security-rust-rebuild
+  pull_request:
+    branches:
+      - main
+      - security-rust-rebuild
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Run Rust unit tests
+        working-directory: rust-security
+        run: cargo test
+      - name: Build Rust WebAssembly module
+        working-directory: rust-security
+        run: cargo build --release --target wasm32-unknown-unknown
+      - name: Stage Worker WebAssembly module
+        run: cp rust-security/target/wasm32-unknown-unknown/release/trainai_security_core.wasm security_core.wasm
+      - name: Validate Cloudflare Worker bundle without deploying
+        run: npx --yes wrangler@latest deploy --dry-run --outdir=dist
