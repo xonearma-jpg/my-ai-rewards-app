@@ -20,13 +20,19 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
+      - name: Check Rust formatting
+        working-directory: rust-security
+        run: cargo fmt --check
       - name: Run Rust unit tests
         working-directory: rust-security
         run: cargo test
+      - name: Run Rust lint checks
+        working-directory: rust-security
+        run: cargo clippy --target wasm32-unknown-unknown -- -D warnings
       - name: Build Rust WebAssembly module
         working-directory: rust-security
         run: cargo build --release --target wasm32-unknown-unknown
       - name: Stage Worker WebAssembly module
         run: cp rust-security/target/wasm32-unknown-unknown/release/trainai_security_core.wasm security_core.wasm
       - name: Validate Cloudflare Worker bundle without deploying
-        run: npx --yes wrangler@latest deploy --dry-run --outdir=dist
+        run: npx --yes wrangler@4.171.1 deploy --dry-run --outdir=dist
