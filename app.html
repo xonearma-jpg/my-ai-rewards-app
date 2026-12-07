@@ -681,8 +681,8 @@ async function renderProfile(){
  if(!locked){
   const phone=document.getElementById("payoutNumber"),network=document.getElementById("payoutNetwork"),name=document.getElementById("payoutName"),confirmBox=document.getElementById("payoutConfirm"),submit=document.getElementById("payoutSubmit"),feedback=document.getElementById("phoneFeedback"),badge=document.getElementById("carrierBadge"),nameBox=document.getElementById("nameConfirmation");
   let manualNetwork=false;
-  const parsePhone=value=>{let digits=String(value||"").replace(/\D/g,"");if(digits.startsWith("256"))digits=digits.slice(3);else if(digits.startsWith("0"))digits=digits.slice(1);return digits};
-  const detect=digits=>{const prefix=digits.slice(0,3);if(["077","078","076","039"].includes(prefix))return"MTN";if(["075","070","074","020"].includes(prefix))return"AIRTEL";return""};
+  const parsePhone=value=>{let digits=String(value||"").replace(/\D/g,"");if(digits.startsWith("256"))digits=digits.slice(3);if(digits.startsWith("0"))digits=digits.slice(1);return digits};
+  const detect=digits=>{const prefix=digits.slice(0,3);if(["77","78","76","39"].includes(digits.slice(0,2)))return"MTN";if(["75","70","74","20"].includes(digits.slice(0,2)))return"AIRTEL";return""};
   const refresh=()=>{const digits=parsePhone(phone.value),valid=digits.length===9&&/^7\d{8}$/.test(digits)||digits.length===9&&/^3\d{8}$/.test(digits)||digits.length===9&&/^2\d{8}$/.test(digits);const detected=detect(digits);
    if(!manualNetwork&&detected)network.value=detected;
    const selected=network.value;badge.className="fin-carrier "+(selected==="MTN"?"fin-carrier-mtn":selected==="AIRTEL"?"fin-carrier-airtel":"fin-carrier-none");badge.textContent=selected==="MTN"?"MTN MoMo":selected==="AIRTEL"?"Airtel Money":"Select network";
