@@ -386,6 +386,72 @@ h1,h2,h3,.brand,.hero h1,.page-head h1,.surface h2,.surface h3{font-family:var(-
 .settings-safety{font-size:11px;margin-top:20px}
 @media(max-width:900px){.settings-grid{grid-template-columns:1fr!important}.settings-card{height:auto;min-height:0}.payout-submit{margin-top:12px}}
 @media(max-width:639px){.settings-card{padding:18px;border-radius:18px}.settings-card-head{align-items:flex-start}.settings-card-head h2{font-size:18px}.profile-row{min-height:64px}.profile-row-value{font-size:13px}.settings-card-footer{align-items:flex-start;flex-direction:column}.settings-card-footer .btn{width:100%}.brand{font-size:21px}}
+
+/* Gemini-inspired Settings experience */
+.gem-settings{--gem-bg:#101116;--gem-card:#191b23;--gem-card-hi:#20232d;--gem-line:#303440;--gem-text:#e8eaf3;--gem-muted:#a4a9ba;--gem-blue:#a8c7fa;--gem-violet:#c6a7ff;max-width:1240px;margin:0 auto;padding:8px 0 34px;color:var(--gem-text);font-family:var(--font-ui),sans-serif}
+.gem-page-intro{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:12px 2px 24px;border-bottom:1px solid #ffffff12}
+.gem-kicker{display:inline-flex;align-items:center;gap:8px;color:#b9c8e8;font-size:10px;font-weight:750;letter-spacing:.16em}
+.gem-kicker-dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#8ab4f8,#c6a7ff);box-shadow:0 0 12px #8ab4f880}
+.gem-page-intro h1{font-size:clamp(30px,3.4vw,42px);font-weight:650;letter-spacing:-.055em;line-height:1.12;margin:10px 0 7px;color:#f3f4fa}
+.gem-page-intro p{margin:0;color:var(--gem-muted);font-size:13px;line-height:1.6}
+.gem-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:0 0 48px;font-size:18px;font-weight:700;color:#171923;background:linear-gradient(140deg,#b6d0ff,#d9c2ff 65%,#f0c6e9);box-shadow:0 0 0 4px #a8c7fa14}
+.gem-account-strip{display:flex;align-items:center;gap:13px;margin:20px 0 22px;padding:15px 17px;border:1px solid #a8c7fa24;border-radius:18px;background:linear-gradient(105deg,#8ab4f814,#b99aff0b 55%,#f1b9e60a)}
+.gem-strip-icon{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:13px;background:linear-gradient(145deg,#8ab4f82c,#c6a7ff2a);color:#c5d8ff}
+.gem-strip-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gem-account-strip>div:nth-child(2){display:grid;gap:3px;min-width:0}
+.gem-account-strip strong{font-size:13px;font-weight:650}
+.gem-account-strip span{font-size:11.5px;color:var(--gem-muted);line-height:1.5}
+.gem-secure-pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:#81c99512;color:#a9dbb8!important;font-size:10px!important;font-weight:650;white-space:nowrap}
+.gem-secure-pill span{width:6px;height:6px;border-radius:50%;background:#81c995}
+.gem-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+.gem-card{min-width:0;min-height:100%;padding:23px;border:1px solid var(--gem-line);border-radius:25px;background:linear-gradient(155deg,#20232c 0%,#191b23 42%,#171920 100%);box-shadow:0 12px 35px #00000018;display:flex;flex-direction:column}
+.gem-card-heading{display:flex;align-items:center;gap:13px;padding-bottom:18px;border-bottom:1px solid #ffffff12}
+.gem-card-icon{width:43px;height:43px;flex:0 0 43px;border-radius:15px;display:grid;place-items:center}
+.gem-card-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gem-icon-violet{background:linear-gradient(145deg,#b99aff27,#8ab4f816);color:#cbb5ff}
+.gem-icon-blue{background:linear-gradient(145deg,#8ab4f82b,#9fc7ff12);color:#a8c7fa}
+.gem-card-heading h2{margin:0 0 4px;font-size:17px;line-height:1.3;font-weight:650;letter-spacing:-.025em;color:#f0f1f8}
+.gem-card-heading p{margin:0;color:var(--gem-muted);font-size:11.5px;line-height:1.45}
+.gem-profile-rows{display:grid;gap:10px;margin:17px 0 22px}
+.gem-profile-row{min-height:70px;padding:13px 14px;border:1px solid #ffffff10;border-radius:15px;background:#11131a88;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gem-row-label{display:block;margin-bottom:6px;color:#a7adbf;font-size:10.5px;font-weight:650;letter-spacing:.045em;text-transform:uppercase}
+.gem-row-value{display:block;color:#eef0f8;font-size:13.5px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.gem-lock{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:#8e96aa;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gem-card-bottom{margin-top:auto;padding-top:15px;border-top:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gem-card-bottom>span{display:flex;align-items:center;gap:7px;color:#aab1c2;font-size:10.5px;line-height:1.5}
+.gem-card-bottom>span svg{width:16px;height:16px;fill:none;stroke:#9bb8f4;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
+.gem-text-button{border:0;background:transparent;color:#b9d0ff;font:600 11px var(--font-ui);padding:8px 10px;border-radius:999px;cursor:pointer}
+.gem-text-button:hover{background:#a8c7fa14}
+.gem-payout-form{display:flex;flex:1;flex-direction:column;padding-top:9px}
+.gem-field{display:grid;gap:8px;margin:10px 0}
+.gem-field label{font-size:11.5px;font-weight:650;color:#d7daea}
+.gem-field input,.gem-field select{box-sizing:border-box;width:100%;min-height:49px;padding:0 15px;border:1px solid #454a5a;border-radius:14px;background:#11131a;color:#f0f1f7;font:13px var(--font-ui);outline:none;transition:border-color .18s,box-shadow .18s}
+.gem-field input::placeholder{color:#737b8e}
+.gem-field input:focus,.gem-field select:focus{border-color:#a8c7fa;box-shadow:0 0 0 3px #a8c7fa24}
+.gem-field input:disabled,.gem-field select:disabled{opacity:.65;cursor:not-allowed}
+.gem-network-wrap{position:relative;display:flex;align-items:center}
+.gem-network-wrap select{appearance:none;padding-left:43px;padding-right:42px}
+.gem-carrier{position:absolute;left:16px;width:13px;height:13px;border-radius:50%;z-index:1;pointer-events:none}
+.gem-mtn{background:#ffca05;box-shadow:0 0 0 4px #ffca051c}
+.gem-airtel{background:#e11900;box-shadow:0 0 0 4px #e119001c}
+.gem-no-carrier{background:#747b8a}
+.gem-chevron{position:absolute;right:15px;width:17px;height:17px;fill:none;stroke:#aab2c4;stroke-width:1.8;pointer-events:none}
+.gem-field-help{color:#8f97aa;font-size:10.5px;line-height:1.45}
+.gem-status{display:flex;align-items:flex-start;gap:11px;margin:15px 0;padding:13px 14px;border-radius:15px;font-size:11px;line-height:1.5}
+.gem-status strong{display:block;margin-bottom:3px;font-size:11.5px;font-weight:700}
+.gem-status p{margin:0}
+.gem-status-icon{width:18px;height:18px;flex:0 0 18px}
+.gem-status-warning{background:linear-gradient(110deg,#f5bd5518,#f5bd5508);border:1px solid #f5bd553d;color:#f0d49a}
+.gem-status-warning .gem-status-icon{fill:none;stroke:#f2c66f;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gem-status-success{background:#81c99512;border:1px solid #81c99535;color:#b5e2c1}
+.gem-save-button{width:100%;min-height:49px;margin-top:auto;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(105deg,#a8c7fa,#c3b4ff 70%,#d4b5f3);color:#171923;font:700 12.5px var(--font-ui);display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 5px 18px #a8c7fa22;transition:transform .18s,filter .18s}
+.gem-save-button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.gem-save-button:active{transform:translateY(0)}
+.gem-save-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gem-privacy-note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:19px;color:#9299aa;font-size:10.5px;line-height:1.5;text-align:center}
+.gem-privacy-note svg{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:#9aabce;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.gem-settings-grid{grid-template-columns:1fr}.gem-card{min-height:0}.gem-save-button{margin-top:14px}}
+@media(max-width:639px){.gem-settings{padding-top:0}.gem-page-intro{padding:8px 0 18px}.gem-page-intro h1{font-size:31px}.gem-page-intro p{max-width:290px;font-size:12px}.gem-avatar{width:42px;height:42px;flex-basis:42px}.gem-account-strip{padding:12px;border-radius:16px;gap:10px}.gem-secure-pill{font-size:0!important;padding:7px}.gem-secure-pill span{width:7px;height:7px}.gem-card{padding:17px;border-radius:21px}.gem-card-heading h2{font-size:16px}.gem-profile-row{min-height:65px;padding:12px}.gem-row-value{font-size:12.5px}.gem-card-bottom{align-items:flex-start}.gem-privacy-note{align-items:flex-start;padding:0 10px}}
 </style>
 </head>
 <body>
@@ -520,23 +586,26 @@ async function renderSupport(){view.innerHTML=shellHead("HELP CENTER","How can w
 async function loadTickets(){const el=document.getElementById("ticketList");if(!el)return;try{const d=await json("/api/support");const rows=d.tickets||[];el.innerHTML=rows.length?rows.map(t=>'<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>'+esc(t.subject)+'</strong><span class="right">'+statusTag(t.ticket_status)+'</span><p class="muted tiny">'+esc(t.created_at)+'</p><p class="small">'+esc(t.message)+'</p></div>').join(""):'No support tickets yet.'}catch(e){el.textContent=e.message}}
 async function renderProfile(){
  const u=state.user||{};
- const lockIcon='<svg class="row-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
- const row=(label,value)=>'<div class="profile-row"><div><span class="profile-row-label">'+label+'</span><strong class="profile-row-value">'+esc(value||"Not provided")+'</strong></div>'+lockIcon+'</div>';
+ const lockIcon='<svg class="gem-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+ const row=(label,value)=>'<div class="gem-profile-row"><div><span class="gem-row-label">'+label+'</span><strong class="gem-row-value">'+esc(value||"Not provided")+'</strong></div>'+lockIcon+'</div>';
  const carrier=u.payout_network||"";
- view.innerHTML=shellHead("ACCOUNT SETTINGS","Your account","Manage your profile and secure the Mobile Money destination for withdrawals.")+
- '<div class="grid two settings-grid">'+
- '<section class="surface surface-pad settings-card profile-card"><div class="settings-card-head"><div class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.3 3.2-5.5 7-5.5s6.5 2.2 7 5.5"/></svg></div><div><h2>Profile details</h2><p class="muted small">Your account identity and registration details</p></div></div>'+
- '<div class="profile-rows">'+row("Full name",u.full_name)+row("Email address",u.email)+row("Registration phone",u.phone_number)+'</div>'+
- '<div class="settings-card-footer"><span class="muted tiny">These details are protected and cannot be edited here.</span><button class="btn btn-secondary" id="logoutButton" type="button">Sign out</button></div></section>'+
- '<section class="surface surface-pad settings-card payout-card"><div class="settings-card-head"><div class="settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></div><div><h2>Mobile Money payout account</h2><p class="muted small">Choose where approved withdrawals should be sent.</p></div></div>'+
- '<form id="payoutForm" class="payout-form"><div class="field"><label for="payoutName">Account holder name</label><input id="payoutName" required maxlength="120" autocomplete="name" placeholder="Name registered with your provider" value="'+esc(u.payout_name||"")+'" '+(u.payout_locked?'disabled':'')+'></div>'+
- '<div class="field"><label for="payoutNetwork">Mobile Money network</label><div class="network-select-wrap"><span id="carrierDot" class="carrier-dot '+(carrier==="MTN"?"carrier-mtn":carrier==="AIRTEL"?"carrier-airtel":"carrier-none")+'" aria-hidden="true"></span><select id="payoutNetwork" '+(u.payout_locked?'disabled':'')+'><option value="">Choose network</option><option value="MTN" '+(carrier==="MTN"?"selected":"")+'>MTN MoMo</option><option value="AIRTEL" '+(carrier==="AIRTEL"?"selected":"")+'>Airtel Money</option></select></div><p class="field-hint">Select the network linked to your Mobile Money number.</p></div>'+
- '<div class="field"><label for="payoutNumber">Mobile Money number</label><input id="payoutNumber" required inputmode="tel" autocomplete="tel" placeholder="+256 7…" value="'+esc(u.payout_number||"")+'" '+(u.payout_locked?'disabled':'')+'></div>'+
- (u.payout_locked?'<div class="notice success settings-notice"><span class="notice-icon">✓</span><span><strong>Payout account locked</strong><br>These details are saved. Contact support if they need correction.</span></div>':'<div class="notice warning settings-notice"><svg class="notice-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg><span><strong>Review before locking</strong><br>Once saved, these payout details cannot be changed from this page. Check the name, network and number carefully.</span></div><button class="btn btn-primary payout-submit" type="submit">Save & lock payout account <span aria-hidden="true">→</span></button>')+
- '</form></section></div><p class="footer-note settings-safety">TrainAI will never ask for your Mobile Money PIN or one-time password. Keep these private.</p>';
+ view.innerHTML='<div class="gem-settings">'+
+ '<header class="gem-page-intro"><div><span class="gem-kicker"><span class="gem-kicker-dot"></span> YOUR WORKSPACE</span><h1>Settings</h1><p>Manage your account and keep your withdrawals going to the right place.</p></div><div class="gem-avatar" aria-hidden="true">'+esc((u.full_name||"T").trim().slice(0,1).toUpperCase())+'</div></header>'+
+ '<div class="gem-account-strip"><div class="gem-strip-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></div><div><strong>Your account, in one place</strong><span>Your profile is protected. Update your payout destination below when needed.</span></div><span class="gem-secure-pill"><span></span> Secure</span></div>'+
+ '<div class="gem-settings-grid">'+
+ '<section class="gem-card gem-profile-card"><div class="gem-card-heading"><div class="gem-card-icon gem-icon-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.3 3.2-5.5 7-5.5s6.5 2.2 7 5.5"/></svg></div><div><h2>Profile details</h2><p>Your verified account information</p></div></div>'+
+ '<div class="gem-profile-rows">'+row("Full name",u.full_name)+row("Email address",u.email)+row("Registration phone",u.phone_number)+'</div>'+
+ '<div class="gem-card-bottom"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg> Profile information is read-only</span><button class="gem-text-button" id="logoutButton" type="button">Sign out</button></div></section>'+
+ '<section class="gem-card gem-payout-card"><div class="gem-card-heading"><div class="gem-card-icon gem-icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></div><div><h2>Withdrawal destination</h2><p>Mobile Money account for your rewards</p></div></div>'+
+ '<form id="payoutForm" class="gem-payout-form"><div class="gem-field"><label for="payoutName">Account holder name</label><input id="payoutName" required maxlength="120" autocomplete="name" placeholder="Name registered with your provider" value="'+esc(u.payout_name||"")+'" '+(u.payout_locked?'disabled':'')+'></div>'+
+ '<div class="gem-field"><label for="payoutNetwork">Mobile Money network</label><div class="gem-network-wrap"><span id="carrierDot" class="gem-carrier '+(carrier==="MTN"?"gem-mtn":carrier==="AIRTEL"?"gem-airtel":"gem-no-carrier")+'" aria-hidden="true"></span><select id="payoutNetwork" '+(u.payout_locked?'disabled':'')+'><option value="">Choose your network</option><option value="MTN" '+(carrier==="MTN"?"selected":"")+'>MTN MoMo</option><option value="AIRTEL" '+(carrier==="AIRTEL"?"selected":"")+'>Airtel Money</option></select><svg class="gem-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div></div>'+
+ '<div class="gem-field"><label for="payoutNumber">Mobile Money number</label><input id="payoutNumber" required inputmode="tel" autocomplete="tel" placeholder="+256 7XX XXX XXX" value="'+esc(u.payout_number||"")+'" '+(u.payout_locked?'disabled':'')+'><span class="gem-field-help">Use the number registered with your selected network.</span></div>'+
+ (u.payout_locked?'<div class="gem-status gem-status-success"><span class="gem-status-icon">✓</span><div><strong>Your payout account is locked</strong><p>Your saved destination is protected. Contact support if it needs correction.</p></div></div>':'<div class="gem-status gem-status-warning"><svg class="gem-status-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg><div><strong>Check your details before saving</strong><p>Once locked, payout details cannot be edited here. Make sure the account name and number are correct.</p></div></div><button class="gem-save-button" type="submit"><span>Save and lock payout account</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>')+
+ '</form></section></div>'+
+ '<footer class="gem-privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>TrainAI will never ask for your Mobile Money PIN or one-time password.</span></footer></div>';
  document.getElementById("logoutButton").onclick=logout;
  const network=document.getElementById("payoutNetwork"),dot=document.getElementById("carrierDot");
- if(network&&dot)network.onchange=()=>{dot.className="carrier-dot "+(network.value==="MTN"?"carrier-mtn":network.value==="AIRTEL"?"carrier-airtel":"carrier-none")};
+ if(network&&dot)network.onchange=()=>{dot.className="gem-carrier "+(network.value==="MTN"?"gem-mtn":network.value==="AIRTEL"?"gem-airtel":"gem-no-carrier")};
  const form=document.getElementById("payoutForm");
  if(!u.payout_locked)form.onsubmit=async e=>{e.preventDefault();if(!confirm("Lock this payout name, network and number? You will need support to change them later."))return;try{await post("/api/profile",{payout_name:document.getElementById("payoutName").value.trim(),payout_network:document.getElementById("payoutNetwork").value,payout_number:document.getElementById("payoutNumber").value.trim()});await loadData();toast("Payout account saved and locked.");renderProfile()}catch(x){toast(x.message)}};
 }
