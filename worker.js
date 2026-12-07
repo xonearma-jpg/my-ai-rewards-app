@@ -709,6 +709,16 @@ async function onRequest({ request, env }) {
     if (claimChanges !== 1) {
       return json({ success: false, error: "Another administrator has already reviewed this submission." }, 409);
     }
+    if (batch?.[1]?.meta?.changes !== 1 || batch?.[2]?.meta?.changes !== 1) {
+      console.error(JSON.stringify({
+        event: "survey_reward_integrity_error",
+        responseId,
+        balanceUpdateChanges: batch?.[1]?.meta?.changes ?? null,
+        ledgerInsertChanges: batch?.[2]?.meta?.changes ?? null,
+        ray: request.headers.get("CF-Ray") || null
+      }));
+      return json({ success: false, error: "The submission was approved but reward accounting needs administrator investigation. Do not retry this review." }, 500);
+    }
     securityLog("survey_submission_approved", request, { responseId, rewardUGX: rewardAmount });
     return json({
       success: true,
