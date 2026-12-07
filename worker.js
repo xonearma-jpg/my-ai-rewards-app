@@ -1,6 +1,15 @@
 import securityWasm from "./security_core.wasm";
 const rustSecurity = new WebAssembly.Instance(securityWasm).exports;
 
+function securityLog(event, request, details = {}) {
+  console.log(JSON.stringify({
+    event,
+    timestamp: new Date().toISOString(),
+    ray: request.headers.get("CF-Ray") || null,
+    ...details
+  }));
+}
+
 async function allowRateLimitedRequest(env, request, scope) {
   if (!env.AUTH_LIMITER) return true;
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -551,6 +560,7 @@ async function onRequestPost({ request, env }) {
     const savedRequest = await env.DB.prepare(
       "SELECT created_at FROM withdrawal_requests WHERE id = ? AND user_id = ?"
     ).bind(withdrawalId, user.id).first();
+    securityLog("withdrawal_request_created", request, { withdrawalId, amountUGX: amount, userId: user.id });
     return json({
       success: true,
       status: "pending",
@@ -648,6 +658,7 @@ async function onRequest({ request, env }) {
       if (!result.meta || result.meta.changes !== 1) {
         return json({ success: false, error: "Another administrator has already reviewed this submission." }, 409);
       }
+      securityLog("survey_submission_rejected", request, { responseId });
       return json({ success: true, decision: "rejected", message: "Submission rejected. No reward was credited." });
     }
 
@@ -698,6 +709,7 @@ async function onRequest({ request, env }) {
     if (claimChanges !== 1) {
       return json({ success: false, error: "Another administrator has already reviewed this submission." }, 409);
     }
+    securityLog("survey_submission_approved", request, { responseId, rewardUGX: rewardAmount });
     return json({
       success: true,
       decision: "approved",
@@ -828,6 +840,7 @@ async function onRequest({ request, env }) {
         return json({ success: false, error: "Withdrawal status changed, but its wallet transaction needs investigation. Do not pay again." }, 500);
       }
 
+      securityLog("withdrawal_marked_paid_after_manual_confirmation", request, { withdrawalId, amountUGX: withdrawal.amount_ugx });
       return json({
         success: true,
         decision: "paid",
@@ -898,6 +911,7 @@ async function onRequest({ request, env }) {
       return json({ success: false, error: "The refund needs investigation. Do not retry or manually adjust the balance." }, 500);
     }
 
+    securityLog("withdrawal_rejected_and_refunded", request, { withdrawalId, amountUGX: withdrawal.amount_ugx });
     return json({
       success: true,
       decision: "rejected",
