@@ -1,0 +1,20 @@
+[package]
+name = "trainai-api"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+axum.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+trainai-core = { path = "../core" }
+trainai-storage = { path = "../storage" }
+trainai-worker = { path = "../worker" }
