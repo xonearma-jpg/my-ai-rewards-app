@@ -452,6 +452,73 @@ h1,h2,h3,.brand,.hero h1,.page-head h1,.surface h2,.surface h3{font-family:var(-
 .gem-privacy-note svg{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:#9aabce;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:900px){.gem-settings-grid{grid-template-columns:1fr}.gem-card{min-height:0}.gem-save-button{margin-top:14px}}
 @media(max-width:639px){.gem-settings{padding-top:0}.gem-page-intro{padding:8px 0 18px}.gem-page-intro h1{font-size:31px}.gem-page-intro p{max-width:290px;font-size:12px}.gem-avatar{width:42px;height:42px;flex-basis:42px}.gem-account-strip{padding:12px;border-radius:16px;gap:10px}.gem-secure-pill{font-size:0!important;padding:7px}.gem-secure-pill span{width:7px;height:7px}.gem-card{padding:17px;border-radius:21px}.gem-card-heading h2{font-size:16px}.gem-profile-row{min-height:65px;padding:12px}.gem-row-value{font-size:12.5px}.gem-card-bottom{align-items:flex-start}.gem-privacy-note{align-items:flex-start;padding:0 10px}}
+
+/* High-trust Google-inspired fintech account settings */
+.fin-settings{--fin-bg:#131314;--fin-card:#1e1f20;--fin-line:#333537;--fin-text:#e3e3e3;--fin-muted:#9aa0a6;--fin-blue:#8ab4f8;max-width:1100px;margin:0 auto;padding:6px 0 110px;color:var(--fin-text);font-family:Inter,var(--font-ui),Arial,sans-serif}
+.fin-settings *{font-family:Inter,var(--font-ui),Arial,sans-serif;box-sizing:border-box}
+.fin-header{padding:10px 2px 24px;border-bottom:1px solid #333537;margin-bottom:24px}
+.fin-eyebrow{font-size:10px;font-weight:750;letter-spacing:.15em;color:#a9c7f5}
+.fin-header h1{font-size:clamp(28px,3vw,38px);font-weight:650;letter-spacing:-.045em;line-height:1.15;margin:9px 0 7px;color:#e3e3e3}
+.fin-header p{font-size:13px;line-height:1.6;color:#9aa0a6;margin:0}
+.fin-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.fin-card{min-width:0;min-height:100%;height:100%;display:flex;flex-direction:column;padding:24px;border-radius:22px;background:#1e1f20;border:1px solid #333537;box-shadow:0 8px 28px #00000015}
+.fin-card-title{display:flex;align-items:center;gap:13px;padding-bottom:19px;border-bottom:1px solid #333537}
+.fin-icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#8ab4f81a;color:#b5cdf6;display:grid;place-items:center}
+.fin-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fin-icon-blue{background:#8ab4f820;color:#8ab4f8}
+.fin-card-title h2{font-size:18px;font-weight:650;letter-spacing:-.025em;margin:0 0 4px;color:#e3e3e3}
+.fin-card-title p{font-size:11.5px;line-height:1.5;margin:0;color:#9aa0a6}
+.fin-profile-list{display:grid;gap:11px;margin:19px 0 22px}
+.fin-profile-row{min-height:70px;padding:13px 14px;border:1px solid #333537;border-radius:13px;background:#18191a;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fin-profile-row span{display:block;color:#9aa0a6;font-size:10px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.fin-profile-row strong{display:block;color:#c3c7cb;font-size:13px;font-weight:550;overflow-wrap:anywhere;line-height:1.45}
+.fin-lock{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:#777f87;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fin-profile-footer{margin-top:auto;padding-top:16px;border-top:1px solid #333537;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fin-profile-footer>span{display:flex;align-items:center;gap:7px;color:#9aa0a6;font-size:10.5px}
+.fin-profile-footer svg{width:16px;height:16px;fill:none;stroke:#8ab4f8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fin-signout{padding:9px 15px;border-radius:999px;border:1px solid #5f6368;background:transparent;color:#c3c7cb;font-size:11px;font-weight:600;cursor:pointer}
+.fin-signout:hover{background:#ffffff0b;border-color:#9aa0a6}
+.fin-form{display:flex;flex:1;flex-direction:column;padding-top:9px}
+.fin-field{display:grid;gap:7px;margin:10px 0}
+.fin-field label{font-size:11.5px;font-weight:650;color:#c3c7cb}
+.fin-field input,.fin-field select{width:100%;min-height:47px;padding:0 14px;border-radius:12px;border:1px solid #5f6368;background:#18191a;color:#e3e3e3;font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s}
+.fin-field input::placeholder{color:#777f87}
+.fin-field input:focus,.fin-field select:focus{border-color:#8ab4f8;box-shadow:0 0 0 3px #8ab4f826}
+.fin-field small{font-size:10.5px;line-height:1.45;color:#9aa0a6}
+.fin-network-wrap{position:relative}
+.fin-network-wrap select{appearance:none;padding-left:142px}
+.fin-carrier{position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:1;pointer-events:none;min-width:120px;padding:6px 9px;border-radius:999px;background:#303134;color:#c3c7cb;font-size:10px;font-weight:750;text-align:center}
+.fin-carrier-mtn{background:#ffcc00;color:#202124}
+.fin-carrier-airtel{background:#ff0000;color:white}
+.fin-feedback{font-size:10.5px;color:#9aa0a6;min-height:15px}
+.fin-feedback.fin-ok{color:#81c995}
+.fin-feedback.fin-error{color:#f28b82}
+.fin-feedback.fin-neutral{color:#fdd663}
+.fin-name-confirm{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:11px;border:1px solid #3c4147;background:#18191a;color:#9aa0a6;font-size:10.5px;line-height:1.5}
+.fin-name-symbol{width:17px;height:17px;flex:0 0 17px;display:grid;place-items:center;border-radius:50%;background:#8ab4f81a;color:#8ab4f8;font-size:11px;font-weight:800}
+.fin-name-entered{border-color:#5f636866;background:#8ab4f80a;color:#bdc5d1}
+.fin-confirm-check{display:flex;align-items:flex-start;gap:9px;margin:9px 0 13px;color:#c3c7cb;font-size:10.5px;line-height:1.5;cursor:pointer}
+.fin-confirm-check input{accent-color:#8ab4f8;width:15px;height:15px;flex:0 0 15px;margin:1px 0 0}
+.fin-warning{display:flex;align-items:flex-start;gap:10px;margin:9px 0 16px;padding:12px 13px;border-radius:12px;background:rgba(253,214,99,.08);border:1px solid rgba(253,214,99,.3);color:#e8cc83;font-size:10.5px;line-height:1.55}
+.fin-warning strong{font-size:11px;color:#f1d58d}
+.fin-warning svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#fdd663;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fin-submit{width:100%;min-height:49px;margin-top:auto;padding:12px 18px;border:0;border-radius:9999px;background:#8ab4f8;color:#001d35;font-size:12.5px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:filter .15s,transform .15s}
+.fin-submit:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+.fin-submit:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.55)}
+.fin-locked-state{display:flex;gap:12px;margin-top:20px;padding:16px;border:1px solid #81c99540;background:#81c9950b;border-radius:15px}
+.fin-locked-check{width:25px;height:25px;flex:0 0 25px;border-radius:50%;display:grid;place-items:center;background:#81c99522;color:#81c995;font-weight:800}
+.fin-locked-state strong{font-size:13px;color:#b8e0c4}
+.fin-locked-state p{font-size:11px;color:#9aa0a6;margin:4px 0 14px}
+.fin-saved-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #ffffff12;font-size:11px}
+.fin-saved-row span{color:#9aa0a6}.fin-saved-row b{color:#e3e3e3;text-align:right}
+.fin-locked-state small{display:block;color:#9aa0a6;font-size:10px;margin-top:9px}
+.fin-security-note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;color:#9aa0a6;font-size:10.5px;text-align:center}
+.fin-security-note svg{width:14px;height:14px;fill:none;stroke:#8ab4f8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:block;box-sizing:border-box;max-width:100%;overflow:visible;white-space:nowrap;padding:10px 14px 22px!important;line-height:1.3!important;min-height:48px}
+.sidebar{overflow:visible;padding-top:12px}
+#helpButton,.help-fab,.floating-help{z-index:5}
+@media(max-width:900px){.fin-grid{grid-template-columns:1fr;gap:16px}.fin-card{height:auto;min-height:0}.fin-submit{margin-top:14px}}
+@media(max-width:639px){.fin-settings{padding:0 0 125px}.fin-card{padding:17px;border-radius:18px}.fin-header{padding-bottom:18px;margin-bottom:17px}.fin-header h1{font-size:29px}.fin-card-title h2{font-size:16px}.fin-profile-row{min-height:65px}.fin-network-wrap select{padding-left:132px}.fin-security-note{align-items:flex-start;padding:0 8px}}
 </style>
 </head>
 <body>
@@ -586,28 +653,51 @@ async function renderSupport(){view.innerHTML=shellHead("HELP CENTER","How can w
 async function loadTickets(){const el=document.getElementById("ticketList");if(!el)return;try{const d=await json("/api/support");const rows=d.tickets||[];el.innerHTML=rows.length?rows.map(t=>'<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>'+esc(t.subject)+'</strong><span class="right">'+statusTag(t.ticket_status)+'</span><p class="muted tiny">'+esc(t.created_at)+'</p><p class="small">'+esc(t.message)+'</p></div>').join(""):'No support tickets yet.'}catch(e){el.textContent=e.message}}
 async function renderProfile(){
  const u=state.user||{};
- const lockIcon='<svg class="gem-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
- const row=(label,value)=>'<div class="gem-profile-row"><div><span class="gem-row-label">'+label+'</span><strong class="gem-row-value">'+esc(value||"Not provided")+'</strong></div>'+lockIcon+'</div>';
- const carrier=u.payout_network||"";
- view.innerHTML='<div class="gem-settings">'+
- '<header class="gem-page-intro"><div><span class="gem-kicker"><span class="gem-kicker-dot"></span> YOUR WORKSPACE</span><h1>Settings</h1><p>Manage your account and keep your withdrawals going to the right place.</p></div><div class="gem-avatar" aria-hidden="true">'+esc((u.full_name||"T").trim().slice(0,1).toUpperCase())+'</div></header>'+
- '<div class="gem-account-strip"><div class="gem-strip-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></div><div><strong>Your account, in one place</strong><span>Your profile is protected. Update your payout destination below when needed.</span></div><span class="gem-secure-pill"><span></span> Secure</span></div>'+
- '<div class="gem-settings-grid">'+
- '<section class="gem-card gem-profile-card"><div class="gem-card-heading"><div class="gem-card-icon gem-icon-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.3 3.2-5.5 7-5.5s6.5 2.2 7 5.5"/></svg></div><div><h2>Profile details</h2><p>Your verified account information</p></div></div>'+
- '<div class="gem-profile-rows">'+row("Full name",u.full_name)+row("Email address",u.email)+row("Registration phone",u.phone_number)+'</div>'+
- '<div class="gem-card-bottom"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg> Profile information is read-only</span><button class="gem-text-button" id="logoutButton" type="button">Sign out</button></div></section>'+
- '<section class="gem-card gem-payout-card"><div class="gem-card-heading"><div class="gem-card-icon gem-icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></div><div><h2>Withdrawal destination</h2><p>Mobile Money account for your rewards</p></div></div>'+
- '<form id="payoutForm" class="gem-payout-form"><div class="gem-field"><label for="payoutName">Account holder name</label><input id="payoutName" required maxlength="120" autocomplete="name" placeholder="Name registered with your provider" value="'+esc(u.payout_name||"")+'" '+(u.payout_locked?'disabled':'')+'></div>'+
- '<div class="gem-field"><label for="payoutNetwork">Mobile Money network</label><div class="gem-network-wrap"><span id="carrierDot" class="gem-carrier '+(carrier==="MTN"?"gem-mtn":carrier==="AIRTEL"?"gem-airtel":"gem-no-carrier")+'" aria-hidden="true"></span><select id="payoutNetwork" '+(u.payout_locked?'disabled':'')+'><option value="">Choose your network</option><option value="MTN" '+(carrier==="MTN"?"selected":"")+'>MTN MoMo</option><option value="AIRTEL" '+(carrier==="AIRTEL"?"selected":"")+'>Airtel Money</option></select><svg class="gem-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div></div>'+
- '<div class="gem-field"><label for="payoutNumber">Mobile Money number</label><input id="payoutNumber" required inputmode="tel" autocomplete="tel" placeholder="+256 7XX XXX XXX" value="'+esc(u.payout_number||"")+'" '+(u.payout_locked?'disabled':'')+'><span class="gem-field-help">Use the number registered with your selected network.</span></div>'+
- (u.payout_locked?'<div class="gem-status gem-status-success"><span class="gem-status-icon">✓</span><div><strong>Your payout account is locked</strong><p>Your saved destination is protected. Contact support if it needs correction.</p></div></div>':'<div class="gem-status gem-status-warning"><svg class="gem-status-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg><div><strong>Check your details before saving</strong><p>Once locked, payout details cannot be edited here. Make sure the account name and number are correct.</p></div></div><button class="gem-save-button" type="submit"><span>Save and lock payout account</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>')+
- '</form></section></div>'+
- '<footer class="gem-privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>TrainAI will never ask for your Mobile Money PIN or one-time password.</span></footer></div>';
+ const locked=!!u.payout_locked;
+ const iconLock='<svg class="fin-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+ const profileRow=(label,value)=>'<div class="fin-profile-row"><div><span>'+label+'</span><strong>'+esc(value||"Not provided")+'</strong></div>'+iconLock+'</div>';
+ const savedNetwork=u.payout_network||"";
+ const savedPhone=u.payout_number||"";
+ const savedName=u.payout_name||"";
+ view.innerHTML='<div class="fin-settings">'+
+ '<header class="fin-header"><div><span class="fin-eyebrow">ACCOUNT SETTINGS</span><h1>Settings & account</h1><p>Manage your profile and secure the Mobile Money destination for withdrawals.</p></div></header>'+
+ '<div class="fin-grid">'+
+ '<section class="fin-card fin-profile"><div class="fin-card-title"><div class="fin-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.3 3.2-5.5 7-5.5s6.5 2.2 7 5.5"/></svg></div><div><h2>Profile details</h2><p>Your registered account information</p></div></div>'+
+ '<div class="fin-profile-list">'+profileRow("Full name",u.full_name)+profileRow("Email address",u.email)+profileRow("Registration phone",u.phone_number)+'</div>'+
+ '<div class="fin-profile-footer"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg>Protected account information</span><button id="logoutButton" class="fin-signout" type="button">Sign out</button></div></section>'+
+ '<section class="fin-card fin-payout"><div class="fin-card-title"><div class="fin-icon fin-icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></div><div><h2>Mobile Money payout account</h2><p>Choose where approved withdrawals should be sent.</p></div></div>'+
+ (locked?'<div class="fin-locked-state"><span class="fin-locked-check">✓</span><div><strong>Payout account locked</strong><p>Your saved payout details are protected.</p><div class="fin-saved-row"><span>Mobile Money number</span><b>'+esc(savedPhone)+'</b></div><div class="fin-saved-row"><span>Network</span><b>'+esc(savedNetwork==="MTN"?"MTN MoMo":savedNetwork==="AIRTEL"?"Airtel Money":savedNetwork)+'</b></div><div class="fin-saved-row"><span>Account holder</span><b>'+esc(savedName)+'</b></div><small>Contact Support if these details need correction.</small></div></div>':
+ '<form id="payoutForm" class="fin-form" novalidate>'+
+ '<div class="fin-field"><label for="payoutNumber">Mobile Money number</label><input id="payoutNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="+256 7XX XXX XXX" value="'+esc(savedPhone)+'" aria-describedby="phoneHelp"><small id="phoneHelp">Enter your Ugandan number. We’ll detect the likely network from its prefix.</small><div id="phoneFeedback" class="fin-feedback" aria-live="polite">Enter a number beginning with +256.</div></div>'+
+ '<div class="fin-field"><label for="payoutNetwork">Network</label><div class="fin-network-wrap"><span id="carrierBadge" class="fin-carrier fin-carrier-none">Select network</span><select id="payoutNetwork" required><option value="">Choose network</option><option value="MTN" '+(savedNetwork==="MTN"?"selected":"")+'>MTN MoMo</option><option value="AIRTEL" '+(savedNetwork==="AIRTEL"?"selected":"")+'>Airtel Money</option></select></div><small>Automatic detection is a prefix-based suggestion. You can change it if your number was ported.</small></div>'+
+ '<div class="fin-field"><label for="payoutName">Account holder name</label><input id="payoutName" required maxlength="120" autocomplete="name" placeholder="Name registered with Mobile Money" value="'+esc(savedName)+'"><div id="nameConfirmation" class="fin-name-confirm" aria-live="polite"><span class="fin-name-symbol">i</span><span>Enter the name registered to this Mobile Money account. TrainAI cannot currently perform a live provider name lookup.</span></div></div>'+
+ '<label class="fin-confirm-check"><input id="payoutConfirm" type="checkbox"><span>I have checked that the number, network and account holder name match my Mobile Money account.</span></label>'+
+ '<div class="fin-warning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg><span><strong>Review before locking</strong><br>Once locked, these payout details cannot be edited from this page. Verify them with your Mobile Money provider before continuing.</span></div>'+
+ '<button id="payoutSubmit" class="fin-submit" type="submit" disabled>Save & lock payout account <span aria-hidden="true">→</span></button>'+
+ '</form>')+'</section></div>'+
+ '<div class="fin-security-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>TrainAI will never ask for your Mobile Money PIN or one-time password.</div></div>';
  document.getElementById("logoutButton").onclick=logout;
- const network=document.getElementById("payoutNetwork"),dot=document.getElementById("carrierDot");
- if(network&&dot)network.onchange=()=>{dot.className="gem-carrier "+(network.value==="MTN"?"gem-mtn":network.value==="AIRTEL"?"gem-airtel":"gem-no-carrier")};
  const form=document.getElementById("payoutForm");
- if(!u.payout_locked)form.onsubmit=async e=>{e.preventDefault();if(!confirm("Lock this payout name, network and number? You will need support to change them later."))return;try{await post("/api/profile",{payout_name:document.getElementById("payoutName").value.trim(),payout_network:document.getElementById("payoutNetwork").value,payout_number:document.getElementById("payoutNumber").value.trim()});await loadData();toast("Payout account saved and locked.");renderProfile()}catch(x){toast(x.message)}};
+ if(!locked){
+  const phone=document.getElementById("payoutNumber"),network=document.getElementById("payoutNetwork"),name=document.getElementById("payoutName"),confirmBox=document.getElementById("payoutConfirm"),submit=document.getElementById("payoutSubmit"),feedback=document.getElementById("phoneFeedback"),badge=document.getElementById("carrierBadge"),nameBox=document.getElementById("nameConfirmation");
+  let manualNetwork=false;
+  const parsePhone=value=>{let digits=String(value||"").replace(/\D/g,"");if(digits.startsWith("256"))digits=digits.slice(3);else if(digits.startsWith("0"))digits=digits.slice(1);return digits};
+  const detect=digits=>{const prefix=digits.slice(0,3);if(["077","078","076","039"].includes(prefix))return"MTN";if(["075","070","074","020"].includes(prefix))return"AIRTEL";return""};
+  const refresh=()=>{const digits=parsePhone(phone.value),valid=digits.length===9&&/^7\d{8}$/.test(digits)||digits.length===9&&/^3\d{8}$/.test(digits)||digits.length===9&&/^2\d{8}$/.test(digits);const detected=detect(digits);
+   if(!manualNetwork&&detected)network.value=detected;
+   const selected=network.value;badge.className="fin-carrier "+(selected==="MTN"?"fin-carrier-mtn":selected==="AIRTEL"?"fin-carrier-airtel":"fin-carrier-none");badge.textContent=selected==="MTN"?"MTN MoMo":selected==="AIRTEL"?"Airtel Money":"Select network";
+   if(!digits.length){feedback.className="fin-feedback";feedback.textContent="Enter a number beginning with +256."}
+   else if(digits.length!==9||!valid){feedback.className="fin-feedback fin-error";feedback.textContent="Enter a valid Ugandan number with 9 digits after +256."}
+   else if(!detected){feedback.className="fin-feedback fin-neutral";feedback.textContent="Number format looks valid. Select your network manually."}
+   else if(selected!==detected){feedback.className="fin-feedback fin-neutral";feedback.textContent="Prefix suggests "+(detected==="MTN"?"MTN MoMo":"Airtel Money")+". Manual network selection is active."}
+   else{feedback.className="fin-feedback fin-ok";feedback.textContent="Valid number format · "+(detected==="MTN"?"MTN MoMo":"Airtel Money")+" prefix detected."}
+   const hasName=name.value.trim().length>=3;nameBox.className="fin-name-confirm "+(hasName?"fin-name-entered":"");nameBox.innerHTML=hasName?'<span class="fin-name-symbol">i</span><span>Name entered. Please compare it with the name shown in your Mobile Money account; this is not a provider-verified match.</span>':'<span class="fin-name-symbol">i</span><span>Enter the name registered to this Mobile Money account. TrainAI cannot currently perform a live provider name lookup.</span>';
+   submit.disabled=!(valid&&selected&&hasName&&confirmBox.checked);
+  };
+  network.addEventListener("change",()=>{manualNetwork=true;refresh()});
+  phone.addEventListener("input",refresh);name.addEventListener("input",refresh);confirmBox.addEventListener("change",refresh);refresh();
+  form.onsubmit=async e=>{e.preventDefault();refresh();if(submit.disabled)return;if(!confirm("Have you verified these payout details directly with your Mobile Money provider? Saving will lock them."))return;const digits=parsePhone(phone.value);const normalized="+256"+digits;try{submit.disabled=true;submit.textContent="Saving payout details…";await post("/api/profile",{payout_name:name.value.trim(),payout_network:network.value,payout_number:normalized});await loadData();toast("Payout account saved and locked.");renderProfile()}catch(x){toast(x.message);submit.disabled=false;submit.innerHTML='Save & lock payout account <span aria-hidden="true">→</span>'}};
+ }
 }
 async function renderReferrals(){const d=await json("/api/referrals"),count=Number(d.referral_count||0),link=location.origin+"/auth?ref="+encodeURIComponent(d.referral_code||""),progress=Math.min(100,Math.round(count/5*100));view.innerHTML=shellHead("INVITE OTHERS","Grow the TrainAI community","Share your invite link. Referral tracking is informational; referral rewards are not currently enabled.")+'<section class="surface surface-pad" style="max-width:760px"><div class="metric-label">Your referral code</div><div class="metric-value blue">'+esc(d.referral_code||"Not available")+'</div><div class="field"><label for="refLink">Your personal invite link</label><input id="refLink" readonly value="'+esc(link)+'"></div><button class="btn btn-primary" id="copyRef" type="button">Copy invite link</button><div class="muted-line"></div><div style="display:flex;justify-content:space-between;gap:10px;align-items:end"><div><div class="metric-label">Registered referrals</div><div class="metric-value">'+count+'</div></div><span class="tag blue">'+progress+'% to 5 registrations</span></div><div class="referral-progress"><span style="width:'+progress+'%"></span></div><p class="muted small">The bar is a community activity milestone only, not a paid tier. The current API returns registered referral totals; it does not expose separate active or pending referral statuses.</p><div class="notice" style="margin-top:14px">No referral commission or bonus is promised or credited at this time.</div></section>';document.getElementById("copyRef").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("Invite link copied.")}catch{const input=document.getElementById("refLink");input.select();toast("Select and copy your invite link.")}};}
 function openWithdraw(){
