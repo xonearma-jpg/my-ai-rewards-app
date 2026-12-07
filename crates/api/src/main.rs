@@ -1,3 +1,5 @@
+mod telemetry_layer;
+
 use axum::{extract::{Path, State, ws::{Message, WebSocket, WebSocketUpgrade}}, http::StatusCode, response::{IntoResponse, Response}, routing::{get, post}, Json, Router};
 use chrono::Utc;
 use serde::Deserialize;
@@ -84,9 +86,15 @@ async fn websocket_loop(mut socket: WebSocket, mut rx: broadcast::Receiver<Telem
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    tracing_subscriber::fmt().with_env_filter(
-        tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "trainai_api=info,tower_http=info".into())
-    ).init();
+    use tracing_subscriber::prelude::*;
+    let (log_events, _) = broadcast::channel(256);
+    let filter = tracing_subscriber::EnvFilter::try_from_default_env()
+        .unwrap_or_else(|_| "trainai_api=info,tower_http=info".into());
+    tracing_subscriber::registry()
+        .with(filter)
+        .with(tracing_subscriber::fmt::layer())
+        .with(telemetry_layer::BroadcastLayer::new(log_events))
+        .try_init()?;
     let database_url = std::env::var("DATABASE_URL")?;
     let pool = PgPoolOptions::new().max_connections(10).connect(&database_url).await?;
     sqlx::migrate!("../../migrations").run(&pool).await?;
