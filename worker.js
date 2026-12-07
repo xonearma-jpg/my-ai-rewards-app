@@ -973,6 +973,17 @@ const loginHandler = (() => {
     for (let i = 0; i < bits.length; i++) mismatch |= bits[i] ^ expected[i];
     return mismatch === 0;
   }
+  async function rehashPassword(password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" }, key, 256));
+    const toBase64 = bytes => {
+      let binary = "";
+      for (const byte of bytes) binary += String.fromCharCode(byte);
+      return btoa(binary);
+    };
+    return "pbkdf2_sha256$310000$" + toBase64(salt) + "$" + toBase64(bits);
+  }
   return async ({ request, env }) => {
     if (request.method !== "POST") return authTools.json({ success: false, error: "Method not allowed." }, 405);
     if (!env.DB) return authTools.json({ success: false, error: "Database is not configured." }, 500);
@@ -991,7 +1002,7 @@ const loginHandler = (() => {
       }
       const storedIterations = Number(String(user.password_hash || "").split("$")[1] || 0);
       if (storedIterations < 310000) {
-        const upgradedHash = await hashPassword(password);
+        const upgradedHash = await rehashPassword(password);
         await env.DB.prepare("UPDATE users SET password_hash=? WHERE id=? AND password_hash=?")
           .bind(upgradedHash, user.id, user.password_hash).run();
       }
