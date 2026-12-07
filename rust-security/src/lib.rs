@@ -1,0 +1,83 @@
+#![no_std]
+
+// Small, deterministic security rules compiled to WebAssembly and called by
+// the Cloudflare Worker. Database authorization and state changes remain
+// server-side in the Worker; this module never trusts client balances.
+
+#[no_mangle]
+pub extern "C" fn validate_withdrawal(amount_ugx: i64, available_ugx: i64, minimum_ugx: i64) -> i32 {
+    if amount_ugx > 0
+        && minimum_ugx > 0
+        && amount_ugx >= minimum_ugx
+        && available_ugx >= 0
+        && amount_ugx <= available_ugx
+    {
+        1
+    } else {
+        0
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn valid_survey_choice(choice: u32) -> i32 {
+    if choice <= 2 { 1 } else { 0 }
+}
+
+#[no_mangle]
+pub extern "C" fn valid_bounded_length(length: u32, minimum: u32, maximum: u32) -> i32 {
+    if minimum <= maximum && length >= minimum && length <= maximum { 1 } else { 0 }
+}
+
+#[no_mangle]
+pub extern "C" fn valid_session_ttl(seconds: u64, maximum_seconds: u64) -> i32 {
+    if seconds > 0 && seconds <= maximum_seconds { 1 } else { 0 }
+}
+
+#[cfg(not(test))]
+#[panic_handler]
+fn panic(_: &core::panic::PanicInfo) -> ! {
+    loop {}
+}
+
+#[cfg(test)]
+extern crate std;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn withdrawal_requires_minimum_and_sufficient_balance() {
+        assert_eq!(validate_withdrawal(25_000, 25_000, 25_000), 1);
+        assert_eq!(validate_withdrawal(24_999, 100_000, 25_000), 0);
+        assert_eq!(validate_withdrawal(25_001, 25_000, 25_000), 0);
+        assert_eq!(validate_withdrawal(-1, 100_000, 25_000), 0);
+        assert_eq!(validate_withdrawal(25_000, -1, 25_000), 0);
+    }
+
+    #[test]
+    fn only_known_survey_choices_are_accepted() {
+        assert_eq!(valid_survey_choice(0), 1);
+        assert_eq!(valid_survey_choice(1), 1);
+        assert_eq!(valid_survey_choice(2), 1);
+        assert_eq!(valid_survey_choice(3), 0);
+        assert_eq!(valid_survey_choice(u32::MAX), 0);
+    }
+
+    #[test]
+    fn bounded_lengths_are_inclusive() {
+        assert_eq!(valid_bounded_length(10, 10, 128), 1);
+        assert_eq!(valid_bounded_length(128, 10, 128), 1);
+        assert_eq!(valid_bounded_length(9, 10, 128), 0);
+        assert_eq!(valid_bounded_length(129, 10, 128), 0);
+        assert_eq!(valid_bounded_length(10, 128, 10), 0);
+    }
+
+    #[test]
+    fn session_ttl_must_be_positive_and_bounded() {
+        assert_eq!(valid_session_ttl(1, 604_800), 1);
+        assert_eq!(valid_session_ttl(604_800, 604_800), 1);
+        assert_eq!(valid_session_ttl(0, 604_800), 0);
+        assert_eq!(valid_session_ttl(604_801, 604_800), 0);
+    }
+}
