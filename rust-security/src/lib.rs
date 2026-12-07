@@ -1,5 +1,3 @@
-#![cfg_attr(not(test), no_std)]
-
 // Small, deterministic security rules compiled to WebAssembly and called by
 // the Cloudflare Worker. Database authorization and state changes remain
 // server-side in the Worker; this module never trusts client balances.
@@ -32,15 +30,6 @@ pub extern "C" fn valid_bounded_length(length: u32, minimum: u32, maximum: u32) 
 pub extern "C" fn valid_session_ttl(seconds: u64, maximum_seconds: u64) -> i32 {
     if seconds > 0 && seconds <= maximum_seconds { 1 } else { 0 }
 }
-
-#[cfg(not(test))]
-#[panic_handler]
-fn panic(_: &core::panic::PanicInfo) -> ! {
-    loop {}
-}
-
-#[cfg(test)]
-extern crate std;
 
 #[cfg(test)]
 mod tests {
