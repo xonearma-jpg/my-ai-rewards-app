@@ -478,7 +478,7 @@ async function onRequestPost({ request, env }) {
     if (!detectedNetwork || detectedNetwork !== network || network !== user.payout_network || phone !== user.payout_number) {
       return json({ success: false, error: "Withdrawal destination must match your locked payout account." }, 400);
     }
-    if (rustSecurity.validate_withdrawal(amount, Number(user.available_balance_ugx), 25000) !== 1) {
+    if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(Number(user.available_balance_ugx)) || rustSecurity.validate_withdrawal(BigInt(amount), BigInt(Number(user.available_balance_ugx)), 25000n) !== 1) {
       return json({ success: false, error: "Minimum withdrawal request is 25,000 UGX." }, 400);
     }
     if (amount > user.available_balance_ugx) {
