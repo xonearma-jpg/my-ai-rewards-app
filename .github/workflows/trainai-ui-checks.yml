@@ -32,11 +32,11 @@ jobs:
           const worker = fs.readFileSync('worker.js', 'utf8');
           const marker = 'const APP_SHELL = ';
           const start = worker.indexOf(marker);
-          const end = worker.indexOf(';\\n', start);
+          const end = worker.indexOf(';\n', start);
           if (start < 0 || end < 0) throw new Error('APP_SHELL was not found in worker.js');
           const embedded = JSON.parse(worker.slice(start + marker.length, end));
           if (embedded !== html) throw new Error('app.html and Worker APP_SHELL are out of sync');
-          const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+          const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
           if (!scripts.length) throw new Error('No inline application script was found');
           new Function(scripts[scripts.length - 1][1]);
           for (const required of ['--bg:#0E1117', '--surface:#161B22', '--blue:#4F8FF7', 'ledgerSearch', 'downloadReceipt', 'supportHeader']) {
