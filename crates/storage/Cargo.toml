@@ -10,3 +10,5 @@ serde_json.workspace = true
 sqlx.workspace = true
 trainai-core = { path = "../core" }
 uuid.workspace = true
+
+thiserror.workspace = true
