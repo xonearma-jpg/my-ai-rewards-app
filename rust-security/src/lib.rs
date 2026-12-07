@@ -31,6 +31,16 @@ pub extern "C" fn valid_session_ttl(seconds: u64, maximum_seconds: u64) -> i32 {
     if seconds > 0 && seconds <= maximum_seconds { 1 } else { 0 }
 }
 
+#[no_mangle]
+pub extern "C" fn valid_reward_ugx(amount_ugx: i64, maximum_ugx: i64) -> i32 {
+    if amount_ugx > 0 && maximum_ugx > 0 && amount_ugx <= maximum_ugx { 1 } else { 0 }
+}
+
+#[no_mangle]
+pub extern "C" fn valid_attempt_duration(elapsed_seconds: u64, minimum_seconds: u64, maximum_seconds: u64) -> i32 {
+    if minimum_seconds <= maximum_seconds && elapsed_seconds >= minimum_seconds && elapsed_seconds <= maximum_seconds { 1 } else { 0 }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -60,6 +70,22 @@ mod tests {
         assert_eq!(valid_bounded_length(9, 10, 128), 0);
         assert_eq!(valid_bounded_length(129, 10, 128), 0);
         assert_eq!(valid_bounded_length(10, 128, 10), 0);
+    }
+
+    #[test]
+    fn rewards_must_be_positive_and_bounded() {
+        assert_eq!(valid_reward_ugx(1000, 1_000_000), 1);
+        assert_eq!(valid_reward_ugx(0, 1_000_000), 0);
+        assert_eq!(valid_reward_ugx(-1, 1_000_000), 0);
+        assert_eq!(valid_reward_ugx(1_000_001, 1_000_000), 0);
+    }
+
+    #[test]
+    fn task_attempt_duration_must_be_bounded() {
+        assert_eq!(valid_attempt_duration(10, 10, 1800), 1);
+        assert_eq!(valid_attempt_duration(1800, 10, 1800), 1);
+        assert_eq!(valid_attempt_duration(9, 10, 1800), 0);
+        assert_eq!(valid_attempt_duration(1801, 10, 1800), 0);
     }
 
     #[test]
