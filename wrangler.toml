@@ -10,3 +10,4 @@ database_id = "34b547b6-2a70-433c-89b3-5bd83c1e2f4a"
 [[rules]]
 type = "CompiledWasm"
 globs = ["security_core.wasm"]
+fallthrough = true
