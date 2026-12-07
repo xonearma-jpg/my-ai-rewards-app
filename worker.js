@@ -1088,6 +1088,7 @@ const submissionHandler = async ({ request, env }) => {
   if (request.method !== "POST") return authTools.json({ success: false, error: "Method not allowed." }, 405);
   const origin = request.headers.get("Origin");
   if (origin && origin !== new URL(request.url).origin) return authTools.json({ success: false, error: "Invalid request origin." }, 403);
+  let claimAt = null;
   try {
     const body = await request.json();
     const attemptId = String(body.attemptId || "");
@@ -1101,7 +1102,7 @@ const submissionHandler = async ({ request, env }) => {
     if (Date.parse(attempt.expires_at) <= Date.now()) return authTools.json({ success: false, error: "This task attempt expired. Start the task again." }, 410);
     const elapsedSeconds = Math.max(0, Math.floor((Date.now() - Date.parse(attempt.started_at)) / 1000));
     if (rustSecurity.valid_attempt_duration(BigInt(elapsedSeconds), 10n, 1800n) !== 1) return authTools.json({ success: false, error: "Please spend at least 10 seconds reviewing the task and submit before it expires." }, 429);
-    const claimAt = new Date().toISOString();
+    claimAt = new Date().toISOString();
     const claim = await env.DB.prepare("UPDATE task_attempts SET submitted_at=? WHERE id=? AND user_id=? AND submitted_at IS NULL AND expires_at>? AND started_at<=?")
       .bind(claimAt, attemptId, auth.id, claimAt, new Date(Date.now() - 10000).toISOString()).run();
     if (claim.meta?.changes !== 1) return authTools.json({ success: false, error: "This task attempt has already been submitted or expired." }, 409);
@@ -1117,6 +1118,12 @@ const submissionHandler = async ({ request, env }) => {
     }
     return result;
   } catch {
+    if (claimAt) {
+      try {
+        await env.DB.prepare("UPDATE task_attempts SET submitted_at=NULL WHERE id=? AND user_id=? AND submitted_at=?")
+          .bind(attemptId, auth.id, claimAt).run();
+      } catch {}
+    }
     return authTools.json({ success: false, error: "Submission could not be completed." }, 500);
   }
 };
