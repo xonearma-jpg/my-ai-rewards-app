@@ -54,7 +54,9 @@ export async function onRequestGet({ request, env }) {
 
     const user = await env.DB.prepare(
       `SELECT id, full_name, phone_number, locked_bonus_ugx,
-              available_balance_ugx, surveys_completed
+              available_balance_ugx, surveys_completed,
+              (SELECT account_number FROM virtual_accounts WHERE user_id = users.id AND status = 'active') AS virtual_account_number,
+              (SELECT currency FROM virtual_accounts WHERE user_id = users.id AND status = 'active') AS virtual_account_currency
        FROM users
        WHERE id = ? AND account_status = 'active'`
     ).bind(session.user_id).first();
