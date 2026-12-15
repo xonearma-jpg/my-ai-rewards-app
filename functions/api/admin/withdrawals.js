@@ -62,7 +62,7 @@ export async function onRequest({ request, env }) {
     }
 
     const withdrawal = await env.DB.prepare(
-      `SELECT w.id, w.user_id, w.amount_ugx, w.request_status,
+      `SELECT w.id, w.user_id, w.amount_ugx, w.request_status, w.fincra_payout_status,
               EXISTS (
                 SELECT 1 FROM wallet_transactions t
                 WHERE t.reference = 'WITHDRAWAL-' || w.id
@@ -77,6 +77,9 @@ export async function onRequest({ request, env }) {
     if (!withdrawal) return json({ success: false, error: "Withdrawal not found." }, 404);
     if (withdrawal.request_status !== "pending") {
       return json({ success: false, error: "This withdrawal has already been processed." }, 409);
+    }
+    if (withdrawal.fincra_payout_status && withdrawal.fincra_payout_status !== "not_started") {
+      return json({ success: false, error: "A Fincra payout has already been started or needs reconciliation. Use the Fincra payout control page; do not manually mark or refund this request." }, 409);
     }
     if (!withdrawal.has_pending_transaction || !withdrawal.has_user) {
       return json({ success: false, error: "This request is missing a matching wallet transaction or user record. Please investigate before processing." }, 409);
