@@ -22,6 +22,10 @@ export async function onRequestPost({request,env}){
   const j=await api(env,"/process-transfer",{transactionMode:"PARTNER_COLLECT_MNO",amount,currency:"UGX",phoneNumber:msisdn,mnoProvider:network,narration:"TrainAI.ug wallet deposit",partnerReference:ref,callbackUrl:new URL("/api/rukapay-webhook",request.url).toString(),metadata:{platform:"TrainAI.ug",depositId:id}});
   const tx=j.transaction||{};
   await env.DB.prepare("UPDATE wallet_deposits SET provider_reference=?,provider_transaction_id=?,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND payment_status='pending'").bind(tx.reference?String(tx.reference):null,tx.transactionId?String(tx.transactionId):null,id).run();
+  if(String(tx.status||"").toUpperCase()==="FAILED"){
+   await env.DB.prepare("UPDATE wallet_deposits SET payment_status='failed',updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND payment_status='pending'").bind(id).run();
+   return json({success:false,error:"RukaPay could not initiate the mobile-money collection."},502);
+  }
   return json({success:true,status:String(tx.status||"PENDING").toLowerCase(),reference:ref,message:"Approve the mobile-money prompt. Your wallet is credited after RukaPay confirms payment."},202);
  }catch{return json({success:false,error:"RukaPay response is uncertain. Deposit remains pending for reconciliation; do not submit again.",reference:ref},502);}
 }
