@@ -2,6 +2,7 @@ function json(body,status=200){return new Response(JSON.stringify(body),{status,
 function readCookie(request,name){for(const part of (request.headers.get("Cookie")||"").split(";")){const i=part.indexOf("=");if(i>=0&&part.slice(0,i).trim()===name)return part.slice(i+1).trim();}return null;}
 async function hashToken(token){const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token));let binary="";for(const b of new Uint8Array(bytes))binary+=String.fromCharCode(b);return btoa(binary);}
 export async function onRequestGet({request,env}){
+  if(request.method!=="GET")return json({success:false,error:"Method not allowed."},405);
   if(!env.DB)return json({success:false,error:"Database is not configured."},500);
   const token=readCookie(request,"trainai_session");
   if(!token)return json({success:false,error:"Please sign in again."},401);
