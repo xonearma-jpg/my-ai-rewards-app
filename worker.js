@@ -1358,7 +1358,7 @@ async function hashToken(token) {
   for (const byte of new Uint8Array(digest)) binary += String.fromCharCode(byte);
   return btoa(binary);
 }
-export async function onRequestPost({ request, env }) {
+async function onRequestPost({ request, env }) {
   try {
     if (!env.DB) return json({ success: false, error: "Database is not configured." }, 500);
     const origin = request.headers.get("Origin");
