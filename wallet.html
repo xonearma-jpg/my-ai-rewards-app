@@ -18,11 +18,19 @@
   <main class="max-w-4xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-8">
     <section class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
       <h1 class="text-lg font-bold mb-1">Add funds to your wallet</h1>
-      <p class="text-xs text-slate-400 mb-5">Pay securely through Fincra using supported Ugandan mobile money options.</p>
+      <p class="text-xs text-slate-400 mb-5">Deposit through RukaPay using MTN or Airtel Mobile Money.</p>
       <form id="depositForm" class="space-y-4">
         <div>
           <label for="depositAmount" class="block text-xs text-slate-400 mb-1">Deposit amount (UGX)</label>
           <input type="number" id="depositAmount" min="1000" max="7000000" step="1" required placeholder="10000" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-sm" />
+        </div>
+        <div>
+          <label for="depositPhone" class="block text-xs text-slate-400 mb-1">Mobile Money number</label>
+          <input type="tel" id="depositPhone" required placeholder="07XXXXXXXX" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-sm" />
+        </div>
+        <div>
+          <label for="depositNetwork" class="block text-xs text-slate-400 mb-1">Network</label>
+          <select id="depositNetwork" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-sm"><option value="">Select network</option><option value="MTN">MTN Mobile Money</option><option value="AIRTEL">Airtel Money</option></select>
         </div>
         <p id="depositMessage" role="alert" aria-live="polite" class="text-sm hidden"></p>
         <button id="depositButton" type="submit" class="w-full bg-sky-500 hover:bg-sky-400 disabled:opacity-60 disabled:cursor-not-allowed text-slate-950 font-bold py-3 rounded-lg transition">Continue to secure payment</button>
@@ -206,38 +214,46 @@
       depositButton.disabled = true;
       depositButton.textContent = "Preparing secure checkout...";
       try {
+        const phoneNumber = document.getElementById("depositPhone").value.trim();
+        const network = document.getElementById("depositNetwork").value;
         const response = await fetch("/api/deposit", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({ amount })
+          body: JSON.stringify({ amount, phoneNumber, network })
         });
         const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.success || !data.checkoutUrl) {
+        if (!response.ok || !data.success || !data.reference) {
           throw new Error(data.error || "Could not start your deposit.");
         }
-        window.location.assign(data.checkoutUrl);
+        showDepositMessage("Payment request sent. Approve the prompt on your phone. Reference: " + data.reference, true);
+        depositButton.textContent = "Request sent";
+        const checkButton = document.createElement("button");
+        checkButton.type = "button";
+        checkButton.className = "w-full mt-2 border border-sky-500/40 text-sky-200 font-semibold py-3 rounded-lg";
+        checkButton.textContent = "Check payment status";
+        checkButton.addEventListener("click", async () => {
+          checkButton.disabled = true;
+          try {
+            const check = await fetch("/api/deposit-status?reference=" + encodeURIComponent(data.reference), { cache: "no-store" });
+            const state = await check.json();
+            if (state.success && state.status === "confirmed") {
+              showDepositMessage("Payment confirmed. Your wallet has been updated.", true);
+              loadWallet();
+              checkButton.textContent = "Payment confirmed";
+            } else {
+              showDepositMessage("Payment is not confirmed yet. Approve the phone prompt, then check again.", true);
+            }
+          } catch {
+            showDepositMessage("Could not check payment status. Try again shortly.", false);
+          } finally { checkButton.disabled = false; }
+        });
+        depositMessage.after(checkButton);
       } catch (error) {
         showDepositMessage(error.message || "Could not start your deposit.", false);
         depositButton.disabled = false;
         depositButton.textContent = "Continue to secure payment";
       }
     });
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("deposit") === "return" && params.get("reference")) {
-      fetch("/api/deposit-status?reference=" + encodeURIComponent(params.get("reference")), { cache: "no-store" })
-        .then(response => response.json())
-        .then(data => {
-          if (data.success && data.status === "confirmed") {
-            showDepositMessage("Payment confirmed. Your wallet has been updated.", true);
-            loadWallet();
-          } else {
-            showDepositMessage("We received your return from checkout. Payment is still being verified; refresh shortly.", true);
-          }
-        })
-        .catch(() => showDepositMessage("Your payment is being verified. Refresh this page shortly.", true));
-      window.history.replaceState({}, "", "/wallet.html");
-    }
 
     if (userId) loadWallet();
   </script>
