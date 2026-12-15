@@ -21,6 +21,7 @@ function configured(env) {
   return Boolean(env.FINCRA_API_KEY && env.FINCRA_PUBLIC_KEY && env.FINCRA_BUSINESS_ID);
 }
 export async function onRequestPost({ request, env }) {
+  if (request.method !== "POST") return json({ success: false, error: "Method not allowed." }, 405);
   if (!env.DB) return json({ success: false, error: "Database is not configured." }, 500);
   const origin = request.headers.get("Origin");
   if (origin && origin !== new URL(request.url).origin) return json({ success: false, error: "Invalid request origin." }, 403);
