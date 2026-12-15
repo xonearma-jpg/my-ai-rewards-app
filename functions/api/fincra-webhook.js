@@ -82,10 +82,11 @@ export async function onRequestPost({ request, env }) {
   const eventKey = await sha256(event + ":" + String(data.id || data.reference || data.merchantReference || data.customerReference || "") + ":" + String(data.status || ""));
   try {
     if (event === "charge.successful") {
-      const merchantReference = String(data.merchantReference || "");
-      if (!merchantReference) return json({ success: true, ignored: true });
-      const intent = await env.DB.prepare("SELECT id,user_id,amount_ugx,payment_status FROM wallet_deposits WHERE merchant_reference=?").bind(merchantReference).first();
+      const callbackReference = String(data.merchantReference || data.reference || "");
+      if (!callbackReference) return json({ success: true, ignored: true });
+      const intent = await env.DB.prepare("SELECT id,user_id,amount_ugx,payment_status,merchant_reference FROM wallet_deposits WHERE merchant_reference=? OR provider_reference=?").bind(callbackReference, callbackReference).first();
       if (!intent || intent.payment_status !== "pending") return json({ success: true, ignored: true });
+      const merchantReference = intent.merchant_reference;
       const verified = await verifyCollection(env, merchantReference);
       const paidAmount = Number(verified.amountReceived ?? verified.amount);
       if (String(verified.status).toLowerCase() !== "success" || String(verified.currency).toUpperCase() !== "UGX" || paidAmount !== intent.amount_ugx) {
