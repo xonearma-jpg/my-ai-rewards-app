@@ -17,6 +17,20 @@
 
   <main class="max-w-4xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-8">
     <section class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+      <h1 class="text-lg font-bold mb-1">Add funds to your wallet</h1>
+      <p class="text-xs text-slate-400 mb-5">Pay securely through Fincra using supported Ugandan mobile money options.</p>
+      <form id="depositForm" class="space-y-4">
+        <div>
+          <label for="depositAmount" class="block text-xs text-slate-400 mb-1">Deposit amount (UGX)</label>
+          <input type="number" id="depositAmount" min="1000" max="7000000" step="1" required placeholder="10000" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-sm" />
+        </div>
+        <p id="depositMessage" role="alert" aria-live="polite" class="text-sm hidden"></p>
+        <button id="depositButton" type="submit" class="w-full bg-sky-500 hover:bg-sky-400 disabled:opacity-60 disabled:cursor-not-allowed text-slate-950 font-bold py-3 rounded-lg transition">Continue to secure payment</button>
+      </form>
+      <p class="text-xs text-slate-500 leading-relaxed mt-4">Your wallet is credited only after Fincra confirms the payment. Never share your PIN or OTP.</p>
+    </section>
+
+    <section class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
       <h1 class="text-lg font-bold mb-1">Request Mobile Money Withdrawal</h1>
       <p class="text-xs text-slate-400 mb-6">Minimum request: 10,000 UGX. A request is not a guaranteed or instant payout.</p>
 
@@ -172,6 +186,58 @@
         submitButton.textContent = "Submit Withdrawal Request";
       }
     });
+
+    const depositForm = document.getElementById("depositForm");
+    const depositButton = document.getElementById("depositButton");
+    const depositMessage = document.getElementById("depositMessage");
+
+    function showDepositMessage(message, success) {
+      depositMessage.textContent = message;
+      depositMessage.className = "text-sm " + (success ? "text-emerald-400" : "text-rose-400");
+    }
+
+    depositForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const amount = Number(document.getElementById("depositAmount").value);
+      if (!Number.isSafeInteger(amount) || amount < 1000 || amount > 7000000) {
+        showDepositMessage("Enter an amount from 1,000 to 7,000,000 UGX.", false);
+        return;
+      }
+      depositButton.disabled = true;
+      depositButton.textContent = "Preparing secure checkout...";
+      try {
+        const response = await fetch("/api/deposit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ amount })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.success || !data.checkoutUrl) {
+          throw new Error(data.error || "Could not start your deposit.");
+        }
+        window.location.assign(data.checkoutUrl);
+      } catch (error) {
+        showDepositMessage(error.message || "Could not start your deposit.", false);
+        depositButton.disabled = false;
+        depositButton.textContent = "Continue to secure payment";
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("deposit") === "return" && params.get("reference")) {
+      fetch("/api/deposit-status?reference=" + encodeURIComponent(params.get("reference")), { cache: "no-store" })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success && data.status === "confirmed") {
+            showDepositMessage("Payment confirmed. Your wallet has been updated.", true);
+            loadWallet();
+          } else {
+            showDepositMessage("We received your return from checkout. Payment is still being verified; refresh shortly.", true);
+          }
+        })
+        .catch(() => showDepositMessage("Your payment is being verified. Refresh this page shortly.", true));
+      window.history.replaceState({}, "", "/wallet.html");
+    }
 
     if (userId) loadWallet();
   </script>
