@@ -1164,6 +1164,7 @@ function configured(env) {
   return Boolean(env.FINCRA_API_KEY && env.FINCRA_PUBLIC_KEY && env.FINCRA_BUSINESS_ID);
 }
 async function onRequestPost({ request, env }) {
+  if (request.method !== "POST") return json({ success: false, error: "Method not allowed." }, 405);
   if (!env.DB) return json({ success: false, error: "Database is not configured." }, 500);
   const origin = request.headers.get("Origin");
   if (origin && origin !== new URL(request.url).origin) return json({ success: false, error: "Invalid request origin." }, 403);
@@ -1240,6 +1241,7 @@ const fincraDepositStatusHandler=(()=>{function json(body,status=200){return new
 function readCookie(request,name){for(const part of (request.headers.get("Cookie")||"").split(";")){const i=part.indexOf("=");if(i>=0&&part.slice(0,i).trim()===name)return part.slice(i+1).trim();}return null;}
 async function hashToken(token){const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token));let binary="";for(const b of new Uint8Array(bytes))binary+=String.fromCharCode(b);return btoa(binary);}
 async function onRequestGet({request,env}){
+  if(request.method!=="GET")return json({success:false,error:"Method not allowed."},405);
   if(!env.DB)return json({success:false,error:"Database is not configured."},500);
   const token=readCookie(request,"trainai_session");
   if(!token)return json({success:false,error:"Please sign in again."},401);
@@ -1324,6 +1326,7 @@ async function applyPayoutResult(env, customerReference, payout) {
   }
 }
 async function onRequestPost({ request, env }) {
+  if (request.method !== "POST") return json({ success: false, error: "Method not allowed." }, 405);
   if (!env.DB || !env.FINCRA_WEBHOOK_SECRET || !env.FINCRA_API_KEY || !env.FINCRA_BUSINESS_ID) {
     return json({ success: false, error: "Webhook configuration is incomplete." }, 503);
   }
