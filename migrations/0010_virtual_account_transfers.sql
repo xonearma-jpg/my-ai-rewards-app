@@ -50,11 +50,11 @@ BEGIN
   INSERT INTO wallet_transactions
     (id, user_id, transaction_type, amount_ugx, balance_bucket, transaction_status, reference, notes)
   VALUES
-    (lower(hex(randomblob(16))), NEW.sender_user_id, 'transfer_sent', NEW.amount_ugx, 'available', 'completed', NEW.reference,
-     'Sent to TrainAI account ending ' || substr((SELECT account_number FROM virtual_accounts WHERE user_id = NEW.recipient_user_id), -4) || CASE WHEN NEW.narration = '' THEN '' ELSE ' · ' || NEW.narration END);
+    (lower(hex(randomblob(16))), NEW.sender_user_id, 'adjustment', NEW.amount_ugx, 'available', 'completed', NEW.reference || '-OUT',
+     'Internal transfer sent to TrainAI account ending ' || substr((SELECT account_number FROM virtual_accounts WHERE user_id = NEW.recipient_user_id), -4) || CASE WHEN NEW.narration = '' THEN '' ELSE ' · ' || NEW.narration END);
   INSERT INTO wallet_transactions
     (id, user_id, transaction_type, amount_ugx, balance_bucket, transaction_status, reference, notes)
   VALUES
-    (lower(hex(randomblob(16))), NEW.recipient_user_id, 'transfer_received', NEW.amount_ugx, 'available', 'completed', NEW.reference,
-     'Received from TrainAI account ending ' || substr((SELECT account_number FROM virtual_accounts WHERE user_id = NEW.sender_user_id), -4) || CASE WHEN NEW.narration = '' THEN '' ELSE ' · ' || NEW.narration END);
+    (lower(hex(randomblob(16))), NEW.recipient_user_id, 'adjustment', NEW.amount_ugx, 'available', 'completed', NEW.reference || '-IN',
+     'Internal transfer received from TrainAI account ending ' || substr((SELECT account_number FROM virtual_accounts WHERE user_id = NEW.sender_user_id), -4) || CASE WHEN NEW.narration = '' THEN '' ELSE ' · ' || NEW.narration END);
 END;
