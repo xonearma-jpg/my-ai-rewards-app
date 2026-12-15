@@ -13,11 +13,11 @@ async function finalizeRukaDeposit(env,intent,transaction){
  const stamp=new Date().toISOString()+"-"+crypto.randomUUID();
  const txRef="RUKAPAY-DEPOSIT-"+intent.id;
  const results=await env.DB.batch([
-  env.DB.prepare("UPDATE wallet_deposits SET payment_status='confirmed',provider_reference=?,provider_transaction_id=?,confirmed_at=?,updated_at=? WHERE id=? AND payment_status='pending'").bind(String(transaction.reference||""),String(transaction.id||transaction.transactionId||""),stamp,stamp,intent.id),
+  env.DB.prepare("UPDATE wallet_deposits SET payment_status='confirmed',provider_reference=?,provider_transaction_id=?,confirmed_at=?,updated_at=? WHERE id=? AND payment_status='pending'").bind(transaction.reference?String(transaction.reference):null,(transaction.id||transaction.transactionId)?String(transaction.id||transaction.transactionId):null,stamp,stamp,intent.id),
   env.DB.prepare("INSERT INTO wallet_transactions (id,user_id,transaction_type,amount_ugx,balance_bucket,transaction_status,reference,notes) SELECT ?,?,'deposit',?,'available','completed',?,'Verified RukaPay UGX mobile-money deposit' WHERE EXISTS (SELECT 1 FROM wallet_deposits WHERE id=? AND payment_status='confirmed' AND confirmed_at=?) AND NOT EXISTS (SELECT 1 FROM wallet_transactions WHERE reference=?)").bind(crypto.randomUUID(),intent.user_id,intent.amount_ugx,txRef,intent.id,stamp,txRef),
   env.DB.prepare("UPDATE users SET available_balance_ugx=available_balance_ugx+?,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND EXISTS (SELECT 1 FROM wallet_transactions WHERE reference=?) AND EXISTS (SELECT 1 FROM wallet_deposits WHERE id=? AND confirmed_at=?) AND changes()=1").bind(intent.amount_ugx,intent.user_id,txRef,intent.id,stamp)
  ]);
- if(results?.[0]?.meta?.changes===1&&results?.[1]?.meta?.changes===1&&results?.[2]?.meta?.changes!==1)throw new Error("Deposit wallet credit needs reconciliation.");
+ if(results?.[0]?.meta?.changes===1&&(results?.[1]?.meta?.changes!==1||results?.[2]?.meta?.changes!==1))throw new Error("Deposit wallet credit needs reconciliation.");
  return "confirmed";
 }
 async function applyRukaPayout(env,row,transaction){
