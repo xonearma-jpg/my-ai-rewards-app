@@ -55,6 +55,8 @@ export async function onRequestPost({ request, env }) {
       return json({ success: false, error: "Password must be at least 10 characters." }, 400);
     }
 
+    const accountDigits = Array.from(crypto.getRandomValues(new Uint8Array(10)), byte => String(byte % 10)).join("");
+    const virtualAccountNumber = "TAI" + accountDigits;
     const userId = crypto.randomUUID();
     const sessionToken = toBase64(crypto.getRandomValues(new Uint8Array(32)))
       .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
@@ -74,6 +76,10 @@ export async function onRequestPost({ request, env }) {
          VALUES (?, ?, ?)`
       ).bind(tokenHash, userId, expiresAt),
       env.DB.prepare(
+        `INSERT INTO virtual_accounts (id, user_id, account_number, currency, account_type, status)
+         VALUES (?, ?, ?, 'UGX', 'internal_wallet', 'active')`
+      ).bind(crypto.randomUUID(), userId, virtualAccountNumber),
+      env.DB.prepare(
         `INSERT INTO wallet_transactions
           (id, user_id, transaction_type, amount_ugx, balance_bucket,
            transaction_status, reference, notes)
@@ -85,7 +91,8 @@ export async function onRequestPost({ request, env }) {
       {
         success: true,
         userId,
-        message: "Account created. Your 5,000 UGX welcome bonus is locked until eligibility is verified.",
+        virtualAccountNumber,
+        message: "Account created with your unique TrainAI virtual account. Your 5,000 UGX welcome bonus is locked until eligibility is verified.",
       },
       201,
       {
