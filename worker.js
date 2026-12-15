@@ -768,8 +768,8 @@ async function onRequest({ request, env }) {
     if (withdrawal.request_status !== "pending") {
       return json({ success: false, error: "This withdrawal has already been processed." }, 409);
     }
-    if (withdrawal.rukapay_payout_status && withdrawal.fincra_payout_status !== "not_started") {
-      return json({ success: false, error: "A RukaPay payout has already been started or needs reconciliation. Use the Fincra payout control page; do not manually mark or refund this request." }, 409);
+    if (withdrawal.rukapay_payout_status && withdrawal.rukapay_payout_status !== "not_started") {
+      return json({ success: false, error: "A RukaPay payout has already been started or needs reconciliation. Use the RukaPay payout control page; do not manually mark or refund this request." }, 409);
     }
     if (!withdrawal.has_pending_transaction || !withdrawal.has_user) {
       return json({ success: false, error: "This request is missing a matching wallet transaction or user record. Please investigate before processing." }, 409);
