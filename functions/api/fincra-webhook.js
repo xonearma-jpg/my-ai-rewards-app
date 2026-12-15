@@ -68,6 +68,7 @@ async function applyPayoutResult(env, customerReference, payout) {
   }
 }
 export async function onRequestPost({ request, env }) {
+  if (request.method !== "POST") return json({ success: false, error: "Method not allowed." }, 405);
   if (!env.DB || !env.FINCRA_WEBHOOK_SECRET || !env.FINCRA_API_KEY || !env.FINCRA_BUSINESS_ID) {
     return json({ success: false, error: "Webhook configuration is incomplete." }, 503);
   }
