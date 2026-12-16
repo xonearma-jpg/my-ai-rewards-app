@@ -34,8 +34,8 @@ BEGIN
   ) THEN RAISE(ABORT, 'transfer recipient account unavailable') END;
 END;
 
--- One insert creates the transfer, debits the sender, credits the recipient,
--- and writes both sides of the immutable wallet history in the same DB transaction.
+-- The transfer row, balance updates, wallet history, and double-entry journal
+-- are committed or rolled back together by SQLite's trigger transaction.
 CREATE TRIGGER IF NOT EXISTS trg_va_transfer_post
 AFTER INSERT ON virtual_account_transfers
 BEGIN
@@ -47,6 +47,7 @@ BEGIN
      SET available_balance_ugx = available_balance_ugx + NEW.amount_ugx,
          updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
    WHERE id = NEW.recipient_user_id;
+
   INSERT INTO wallet_transactions
     (id, user_id, transaction_type, amount_ugx, balance_bucket, transaction_status, reference, notes)
   VALUES
@@ -57,4 +58,27 @@ BEGIN
   VALUES
     (lower(hex(randomblob(16))), NEW.recipient_user_id, 'adjustment', NEW.amount_ugx, 'available', 'completed', NEW.reference || '-IN',
      'Internal transfer received from TrainAI account ending ' || substr((SELECT account_number FROM virtual_accounts WHERE user_id = NEW.sender_user_id), -4) || CASE WHEN NEW.narration = '' THEN '' ELSE ' · ' || NEW.narration END);
+
+  -- Balanced clearing entries: sender liability decreases, recipient liability increases.
+  INSERT INTO wallet_journal_entries
+    (id, transaction_id, user_id, account_code, entry_side, amount_ugx, reference)
+  SELECT lower(hex(randomblob(16))), id, NEW.sender_user_id, 'user_available_liability',
+         'debit', NEW.amount_ugx, NEW.reference || '-OUT'
+    FROM wallet_transactions WHERE reference = NEW.reference || '-OUT';
+  INSERT INTO wallet_journal_entries
+    (id, transaction_id, user_id, account_code, entry_side, amount_ugx, reference)
+  SELECT lower(hex(randomblob(16))), id, NEW.sender_user_id, 'internal_transfer_clearing',
+         'credit', NEW.amount_ugx, NEW.reference || '-OUT'
+    FROM wallet_transactions WHERE reference = NEW.reference || '-OUT';
+
+  INSERT INTO wallet_journal_entries
+    (id, transaction_id, user_id, account_code, entry_side, amount_ugx, reference)
+  SELECT lower(hex(randomblob(16))), id, NEW.recipient_user_id, 'internal_transfer_clearing',
+         'debit', NEW.amount_ugx, NEW.reference || '-IN'
+    FROM wallet_transactions WHERE reference = NEW.reference || '-IN';
+  INSERT INTO wallet_journal_entries
+    (id, transaction_id, user_id, account_code, entry_side, amount_ugx, reference)
+  SELECT lower(hex(randomblob(16))), id, NEW.recipient_user_id, 'user_available_liability',
+         'credit', NEW.amount_ugx, NEW.reference || '-IN'
+    FROM wallet_transactions WHERE reference = NEW.reference || '-IN';
 END;
